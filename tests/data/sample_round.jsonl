@@ -1,0 +1,17 @@
+{"kind": "round_start", "seat": null, "data": {"round": 1, "seed": 0, "chips": [1000, 1000]}}
+{"kind": "bet", "seat": 0, "data": {"level": "bet_25"}}
+{"kind": "bet", "seat": 1, "data": {"level": "bet_min"}}
+{"kind": "buy", "seat": 0, "data": {"power_up": "pu2", "price": 50}}
+{"kind": "card", "seat": 0, "data": {"card": 10, "hidden": false}}
+{"kind": "card", "seat": 1, "data": {"card": 9, "hidden": false}}
+{"kind": "card", "seat": null, "data": {"card": 7, "hidden": false}}
+{"kind": "card", "seat": 0, "data": {"card": 6, "hidden": false}}
+{"kind": "card", "seat": 1, "data": {"card": 8, "hidden": false}}
+{"kind": "card", "seat": null, "data": {"card": 10, "hidden": true}}
+{"kind": "action", "seat": 0, "data": {"action": "use_pu2", "seconds": 0.01}}
+{"kind": "replace", "seat": 0, "data": {"old": 6, "new": 9}}
+{"kind": "action", "seat": 0, "data": {"action": "stand", "seconds": 0.01}}
+{"kind": "action", "seat": 1, "data": {"action": "stand", "seconds": 0.01}}
+{"kind": "reveal", "seat": null, "data": {"card": 10}}
+{"kind": "payout", "seat": 0, "data": {"bet": 250, "delta": 200, "chips": 1200}}
+{"kind": "payout", "seat": 1, "data": {"bet": 10, "delta": 0, "chips": 1000}}

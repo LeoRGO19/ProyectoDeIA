@@ -2,13 +2,15 @@
 
 Comparativa en Blackjack: **Monte Carlo Control** frente a un **planificador de valor esperado**.
 
-> Estado: estructura inicial. Los módulos describen lo que deben contener, pero aún no tienen código.
+> Estado: fase 0 (reglas e interfaces) lista. El plan está en [`PLAN.md`](PLAN.md).
 
 ## Estructura
 
 | Ruta | Contenido |
 |---|---|
 | `blackjack/` | Simulador |
+| ├ `rules.py` | Constantes, acciones, precios y apuestas |
+| ├ `events.py` | Registro de eventos de la ronda |
 | ├ `cards.py` | Valores y evaluación de manos |
 | ├ `shoe.py` | Zapato de 6 mazos y baraja con reemplazo |
 | ├ `table.py` | Rondas, turnos, pagos y capital |
@@ -17,13 +19,13 @@ Comparativa en Blackjack: **Monte Carlo Control** frente a un **planificador de 
 | └ `gym_env.py` | Adaptador a Gymnasium |
 | `agents/` | Agentes |
 | ├ `base.py` | Interfaz común |
+| ├ `random_agent.py` | Agente aleatorio para pruebas |
 | ├ `basic.py` | Estrategia básica de referencia |
 | ├ `mc_control.py` | Monte Carlo Control |
 | └ `planner.py` | Planificador MAX/CHANCE |
 | `experiments/` | `train.py`, `evaluate.py`, `analyze.py` y `configs/` |
 | `tests/` | Pruebas |
 | `third_party/` | Blackjack de Gymnasium (licencia MIT), solo como referencia |
-| `docs/` | Propuesta del proyecto |
 
 ## Instalación
 
