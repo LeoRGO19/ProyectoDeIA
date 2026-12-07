@@ -1,10 +1,28 @@
-"""Power-ups: máximo uno por mano, de un solo uso y sin acumular.
+"""Compra y efectos de las ventajas de una mano."""
 
-Debe contener:
-- Rayos X: ver la carta oculta durante la mano.
-- Reemplazo: descartar la última carta y sacar otra.
-- Escudo: perder solo la mitad de la apuesta.
-- Precio de cada uno y cobro desde el capital.
+from blackjack.rules import Action, MIN_BET, PowerUp, bet_amount, price
 
-Por definir: precios y detalles del reemplazo y el escudo.
-"""
+PURCHASES = {
+    Action.BUY_XRAY: PowerUp.XRAY,
+    Action.BUY_REPLACE: PowerUp.REPLACE,
+    Action.BUY_SHIELD: PowerUp.SHIELD,
+}
+
+
+def can_buy(power, chips, level):
+    stake = MIN_BET if level == Action.BET_ALL_IN else bet_amount(level, chips)
+    return chips - price(power, chips) >= stake
+
+
+def xray(shoe, dealer):
+    return dealer[1], shoe.peek()
+
+
+def replace_last(hand, shoe):
+    old = hand[-1]
+    hand[-1] = shoe.draw()
+    return old, hand[-1]
+
+
+def loss(stake, shield):
+    return (stake + 1) // 2 if shield else stake

@@ -9,7 +9,7 @@ El trabajo se divide en **tres bloques**, uno por persona. Cada bloque agrupa fa
 | Bloque | Fases, en orden | Estado | Puede avanzar mientras tanto con |
 |---|---|---|---|
 | Común | 0 Contratos y reglas | **Lista** | |
-| **A · Juego** | 1 Juego base → 2 Fichas → 3 Power-ups | Pendiente | No depende de otros |
+| **A · Juego** | 1 Juego base → 2 Fichas → 3 Power-ups | Completo | No depende de otros |
 | **B · Agentes** | 4 Monte Carlo → 5 Planificador → 7 Evaluación | Pendiente | `Blackjack-v1` y reglas de la fase 0, hasta que A termine |
 | **C · Visual** | 6 Gráficos → 8 Duelo y entrega | Pendiente | Ronda de ejemplo y agente aleatorio |
 
@@ -65,12 +65,12 @@ El trabajo se divide en **tres bloques**, uno por persona. Cada bloque agrupa fa
 
 **Objetivo:** reemplazar el entorno de un jugador y baraja infinita.
 
-- [ ] 1.1 `cards.py`: evaluación de manos.
-- [ ] 1.2 `shoe.py`: 6 mazos con corte al 75 % y baraja con reemplazo, ambos con semilla.
-- [ ] 1.3 `table.py`: uno o dos jugadores, posiciones alternadas y crupier S17.
-- [ ] 1.4 `gym_env.py`: adaptador de un jugador.
-- [ ] 1.5 `agents/basic.py`: estrategia básica de referencia.
-- [ ] 1.6 Pruebas: ases, empates, S17, corte, conservación de cartas y cartas ocultas.
+- [x] 1.1 `cards.py`: evaluación de manos.
+- [x] 1.2 `shoe.py`: 6 mazos con corte al 75 % y baraja con reemplazo, ambos con semilla.
+- [x] 1.3 `table.py`: uno o dos jugadores, posiciones alternadas y crupier S17.
+- [x] 1.4 `gym_env.py`: adaptador de un jugador.
+- [x] 1.5 `agents/basic.py`: estrategia básica de referencia.
+- [x] 1.6 Pruebas: ases, empates, S17, corte, conservación de cartas y cartas ocultas.
 
 **Terminada cuando:** las pruebas pasan y se simulan 100.000 manos sin errores.
 
@@ -78,12 +78,12 @@ El trabajo se divide en **tres bloques**, uno por persona. Cada bloque agrupa fa
 
 **Objetivo:** que cada jugador administre su capital.
 
-- [ ] 2.1 Capital inicial de 1.000 fichas y apuesta variable: mínimo 10, 10 %, 25 %, 50 % o all-in.
-- [ ] 2.2 Pagos 1:1 sobre lo apostado: ganar +apuesta, empatar 0, perder −apuesta.
-- [ ] 2.3 Compras de power-ups, rechazadas si no alcanza el saldo para el precio y la apuesta (el all-in descuenta antes el precio).
-- [ ] 2.4 Historial por ronda: apuesta, compra, resultado y saldo.
-- [ ] 2.5 Dos modos: supervivencia (termina con menos de 10) y horizonte fijo (al quedar con menos de 10 se registra la ruina y se recarga el capital).
-- [ ] 2.6 Pruebas de saldo, compras y ruina.
+- [x] 2.1 Capital inicial de 1.000 fichas y apuesta variable: mínimo 10, 10 %, 25 %, 50 % o all-in.
+- [x] 2.2 Pagos 1:1 sobre lo apostado: ganar +apuesta, empatar 0, perder −apuesta.
+- [x] 2.3 Compras de power-ups, rechazadas si no alcanza el saldo para el precio y la apuesta (el all-in descuenta antes el precio).
+- [x] 2.4 Historial por ronda: apuesta, compra, resultado y saldo.
+- [x] 2.5 Dos modos: supervivencia (termina con menos de 10) y horizonte fijo (al quedar con menos de 10 se registra la ruina y se recarga el capital).
+- [x] 2.6 Pruebas de saldo, compras y ruina.
 
 **Terminada cuando:** el saldo final coincide siempre con la suma del historial.
 
@@ -97,11 +97,11 @@ El trabajo se divide en **tres bloques**, uno por persona. Cada bloque agrupa fa
 | PU2 | *Por definir* (Reemplazo) | Cambiar la última carta recibida, incluida la inicial | 5 % de las fichas | Nombre |
 | PU3 | *Por definir* (Escudo) | Perder solo la mitad de la apuesta, si se activa | 7 % de las fichas | Nombre |
 
-- [ ] 3.1 Usar los ID en el código y dejar los nombres visibles en un archivo de configuración.
-- [ ] 3.2 Implementar cada power-up en `powerups.py`, activable por separado.
-- [ ] 3.3 Integrarlos con las fases de la ronda y las fichas.
-- [ ] 3.4 Con PU2, no cerrar una mano pasada de 21 hasta que el jugador decida.
-- [ ] 3.5 Pruebas de compra, uso único, efecto y pago.
+- [x] 3.1 Usar los ID en el código y dejar los nombres visibles en un archivo de configuración.
+- [x] 3.2 Implementar cada power-up en `powerups.py`, activable por separado.
+- [x] 3.3 Integrarlos con las fases de la ronda y las fichas.
+- [x] 3.4 Con PU2, no cerrar una mano pasada de 21 hasta que el jugador decida.
+- [x] 3.5 Pruebas de compra, uso único, efecto y pago.
 
 **Terminada cuando:** cada power-up funciona solo y el juego base no cambia al desactivarlos.
 

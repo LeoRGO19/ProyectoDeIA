@@ -2,7 +2,7 @@
 
 Comparativa en Blackjack: **Monte Carlo Control** frente a un **planificador de valor esperado**.
 
-> Estado: fase 0 (reglas e interfaces) lista. El plan está en [`PLAN.md`](PLAN.md).
+> Estado: fase 0 y [bloque A (juego, fichas y power-ups)](docs/BloqueA/README.md) completos. El plan está en [`PLAN.md`](PLAN.md).
 
 ## Estructura
 
