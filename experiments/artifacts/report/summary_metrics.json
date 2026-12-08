@@ -1,0 +1,690 @@
+{
+  "control": {
+    "mc": {
+      "log_reward_mean": -0.0008432768301506844,
+      "log_reward_ci95": 0.0008527114944983746,
+      "delta_mean": -0.8,
+      "delta_ci95": 0.7839999999999999,
+      "roi_mean": -0.08,
+      "roi_ci95": 0.0784,
+      "net_chips_mean": 920.0,
+      "net_chips_ci95": 78.4,
+      "ruins_mean": 0.0,
+      "ruins_ci95": 0.0,
+      "first_ruin_round_mean": 100.0,
+      "ms_per_round_mean": 0.04757249999784108,
+      "ms_per_round_ci95": 0.0003910200004611397,
+      "bet_distribution_pct": {
+        "bet_min": 100.0
+      },
+      "buy_distribution_pct": {
+        "none": 100.0
+      }
+    },
+    "planner": {
+      "log_reward_mean": 0.0007144374377427414,
+      "log_reward_ci95": 0.0008209448540414877,
+      "delta_mean": 0.75,
+      "delta_ci95": 0.882,
+      "roi_mean": 0.075,
+      "roi_ci95": 0.0882,
+      "net_chips_mean": 1075.0,
+      "net_chips_ci95": 88.2,
+      "ruins_mean": 0.0,
+      "ruins_ci95": 0.0,
+      "first_ruin_round_mean": 100.0,
+      "ms_per_round_mean": 0.06138499999906344,
+      "ms_per_round_ci95": 0.025740680004309978,
+      "bet_distribution_pct": {
+        "bet_min": 100.0
+      },
+      "buy_distribution_pct": {
+        "none": 100.0
+      }
+    },
+    "basic": {
+      "log_reward_mean": 0.0007144374377427414,
+      "log_reward_ci95": 0.0008209448540414877,
+      "delta_mean": 0.75,
+      "delta_ci95": 0.882,
+      "roi_mean": 0.075,
+      "roi_ci95": 0.0882,
+      "net_chips_mean": 1075.0,
+      "net_chips_ci95": 88.2,
+      "ruins_mean": 0.0,
+      "ruins_ci95": 0.0,
+      "first_ruin_round_mean": 100.0,
+      "ms_per_round_mean": 0.03642600000148377,
+      "ms_per_round_ci95": 0.0012152000013884389,
+      "bet_distribution_pct": {
+        "bet_min": 100.0
+      },
+      "buy_distribution_pct": {
+        "none": 100.0
+      }
+    }
+  },
+  "separate": {
+    "base": {
+      "mc": {
+        "log_reward_mean": -0.03484815341350112,
+        "log_reward_ci95": 0.0683023806904622,
+        "delta_mean": -5.3,
+        "delta_ci95": 10.388,
+        "roi_mean": -0.30994152046783624,
+        "roi_ci95": 0.6074853801169591,
+        "net_chips_mean": 470.0,
+        "net_chips_ci95": 1038.8,
+        "ruins_mean": 0.5,
+        "ruins_ci95": 0.98,
+        "first_ruin_round_mean": 88.5,
+        "ms_per_round_mean": 0.05049250000183747,
+        "ms_per_round_ci95": 0.007078539997837652,
+        "bet_distribution_pct": {
+          "bet_min": 98.5,
+          "bet_50": 1.0,
+          "bet_all_in": 0.5
+        },
+        "buy_distribution_pct": {
+          "none": 100.0
+        }
+      },
+      "planner": {
+        "log_reward_mean": -0.0001615830073827044,
+        "log_reward_ci95": 0.000896055218404379,
+        "delta_mean": -0.15,
+        "delta_ci95": 0.8819999999999999,
+        "roi_mean": -0.015,
+        "roi_ci95": 0.0882,
+        "net_chips_mean": 985.0,
+        "net_chips_ci95": 88.2,
+        "ruins_mean": 0.0,
+        "ruins_ci95": 0.0,
+        "first_ruin_round_mean": 100.0,
+        "ms_per_round_mean": 0.07604249999985768,
+        "ms_per_round_ci95": 0.009158099998603574,
+        "bet_distribution_pct": {
+          "bet_min": 100.0
+        },
+        "buy_distribution_pct": {
+          "none": 100.0
+        }
+      },
+      "basic": {
+        "log_reward_mean": 0.00016717388043119042,
+        "log_reward_ci95": 0.0015404187185196346,
+        "delta_mean": 0.2,
+        "delta_ci95": 1.568,
+        "roi_mean": 0.020000000000000004,
+        "roi_ci95": 0.1568,
+        "net_chips_mean": 1020.0,
+        "net_chips_ci95": 156.8,
+        "ruins_mean": 0.0,
+        "ruins_ci95": 0.0,
+        "first_ruin_round_mean": 100.0,
+        "ms_per_round_mean": 0.035839500001202396,
+        "ms_per_round_ci95": 0.0010397800026112237,
+        "bet_distribution_pct": {
+          "bet_min": 100.0
+        },
+        "buy_distribution_pct": {
+          "none": 100.0
+        }
+      }
+    },
+    "pu1": {
+      "mc": {
+        "log_reward_mean": -0.07577079132808404,
+        "log_reward_ci95": 0.015686901478160372,
+        "delta_mean": -18.435,
+        "delta_ci95": 0.7741999999999991,
+        "roi_mean": -0.3392533055567763,
+        "roi_ci95": 0.07976444781469995,
+        "net_chips_mean": -843.5,
+        "net_chips_ci95": 77.42,
+        "ruins_mean": 1.0,
+        "ruins_ci95": 0.0,
+        "first_ruin_round_mean": 65.0,
+        "ms_per_round_mean": 0.052473999999165244,
+        "ms_per_round_ci95": 0.0021971600004690116,
+        "bet_distribution_pct": {
+          "bet_50": 6.5,
+          "bet_min": 56.0,
+          "bet_25": 11.5,
+          "bet_10": 26.0
+        },
+        "buy_distribution_pct": {
+          "none": 96.5,
+          "pu1": 3.5
+        }
+      },
+      "planner": {
+        "log_reward_mean": -0.000696310336667531,
+        "log_reward_ci95": 0.001364768259868376,
+        "delta_mean": -0.65,
+        "delta_ci95": 1.274,
+        "roi_mean": -0.065,
+        "roi_ci95": 0.1274,
+        "net_chips_mean": 935.0,
+        "net_chips_ci95": 127.39999999999999,
+        "ruins_mean": 0.0,
+        "ruins_ci95": 0.0,
+        "first_ruin_round_mean": 100.0,
+        "ms_per_round_mean": 0.08684499999844775,
+        "ms_per_round_ci95": 0.002691080004569812,
+        "bet_distribution_pct": {
+          "bet_min": 100.0
+        },
+        "buy_distribution_pct": {
+          "none": 100.0
+        }
+      },
+      "basic": {
+        "log_reward_mean": -0.0009727804723114728,
+        "log_reward_ci95": 0.0015106766623071378,
+        "delta_mean": -0.9,
+        "delta_ci95": 1.3719999999999999,
+        "roi_mean": -0.09,
+        "roi_ci95": 0.1372,
+        "net_chips_mean": 910.0,
+        "net_chips_ci95": 137.2,
+        "ruins_mean": 0.0,
+        "ruins_ci95": 0.0,
+        "first_ruin_round_mean": 100.0,
+        "ms_per_round_mean": 0.0389749999999367,
+        "ms_per_round_ci95": 0.001295560002745333,
+        "bet_distribution_pct": {
+          "bet_min": 100.0
+        },
+        "buy_distribution_pct": {
+          "none": 100.0
+        }
+      }
+    },
+    "pu2": {
+      "mc": {
+        "log_reward_mean": -0.07266274436192244,
+        "log_reward_ci95": 0.123557219410007,
+        "delta_mean": -11.7,
+        "delta_ci95": 10.819199999999999,
+        "roi_mean": -0.21386680983297768,
+        "roi_ci95": 0.15648538839169937,
+        "net_chips_mean": -170.0,
+        "net_chips_ci95": 1081.92,
+        "ruins_mean": 1.0,
+        "ruins_ci95": 1.96,
+        "first_ruin_round_mean": 90.0,
+        "ms_per_round_mean": 0.05254500000091866,
+        "ms_per_round_ci95": 0.00196980000282565,
+        "bet_distribution_pct": {
+          "bet_10": 34.5,
+          "bet_min": 63.5,
+          "bet_all_in": 1.0,
+          "bet_50": 1.0
+        },
+        "buy_distribution_pct": {
+          "none": 99.0,
+          "pu2": 1.0
+        }
+      },
+      "planner": {
+        "log_reward_mean": 0.00027859244378171795,
+        "log_reward_ci95": 0.001143041656512455,
+        "delta_mean": 0.30000000000000004,
+        "delta_ci95": 1.1760000000000002,
+        "roi_mean": 0.03,
+        "roi_ci95": 0.1176,
+        "net_chips_mean": 1030.0,
+        "net_chips_ci95": 117.6,
+        "ruins_mean": 0.0,
+        "ruins_ci95": 0.0,
+        "first_ruin_round_mean": 100.0,
+        "ms_per_round_mean": 0.09182799999962299,
+        "ms_per_round_ci95": 0.0032536000051550215,
+        "bet_distribution_pct": {
+          "bet_min": 100.0
+        },
+        "buy_distribution_pct": {
+          "none": 100.0
+        }
+      },
+      "basic": {
+        "log_reward_mean": 0.000672654464788026,
+        "log_reward_ci95": 0.0005496767731802308,
+        "delta_mean": 0.7,
+        "delta_ci95": 0.588,
+        "roi_mean": 0.07,
+        "roi_ci95": 0.058800000000000005,
+        "net_chips_mean": 1070.0,
+        "net_chips_ci95": 58.8,
+        "ruins_mean": 0.0,
+        "ruins_ci95": 0.0,
+        "first_ruin_round_mean": 100.0,
+        "ms_per_round_mean": 0.039280500000131724,
+        "ms_per_round_ci95": 0.00025186000148096354,
+        "bet_distribution_pct": {
+          "bet_min": 100.0
+        },
+        "buy_distribution_pct": {
+          "none": 100.0
+        }
+      }
+    },
+    "pu3": {
+      "mc": {
+        "log_reward_mean": -0.005921586233337463,
+        "log_reward_ci95": 0.0010978977550359316,
+        "delta_mean": -4.46,
+        "delta_ci95": 0.6075999999999993,
+        "roi_mean": -0.2832446729223831,
+        "roi_ci95": 0.0769702585163482,
+        "net_chips_mean": 554.0,
+        "net_chips_ci95": 60.76,
+        "ruins_mean": 0.0,
+        "ruins_ci95": 0.0,
+        "first_ruin_round_mean": 100.0,
+        "ms_per_round_mean": 0.051013999998303916,
+        "ms_per_round_ci95": 0.0014504000052511401,
+        "bet_distribution_pct": {
+          "bet_min": 93.0,
+          "bet_10": 7.0
+        },
+        "buy_distribution_pct": {
+          "none": 100.0
+        }
+      },
+      "planner": {
+        "log_reward_mean": -0.0006329207605472602,
+        "log_reward_ci95": 0.0010435381079440032,
+        "delta_mean": -0.6000000000000001,
+        "delta_ci95": 0.98,
+        "roi_mean": -0.06,
+        "roi_ci95": 0.098,
+        "net_chips_mean": 940.0,
+        "net_chips_ci95": 98.0,
+        "ruins_mean": 0.0,
+        "ruins_ci95": 0.0,
+        "first_ruin_round_mean": 100.0,
+        "ms_per_round_mean": 0.08814199999960692,
+        "ms_per_round_ci95": 0.011552240001583414,
+        "bet_distribution_pct": {
+          "bet_min": 100.0
+        },
+        "buy_distribution_pct": {
+          "none": 100.0
+        }
+      },
+      "basic": {
+        "log_reward_mean": -0.000338718260432594,
+        "log_reward_ci95": 0.0016201750081687443,
+        "delta_mean": -0.30000000000000004,
+        "delta_ci95": 1.568,
+        "roi_mean": -0.03,
+        "roi_ci95": 0.1568,
+        "net_chips_mean": 970.0,
+        "net_chips_ci95": 156.8,
+        "ruins_mean": 0.0,
+        "ruins_ci95": 0.0,
+        "first_ruin_round_mean": 100.0,
+        "ms_per_round_mean": 0.0391259999992144,
+        "ms_per_round_ci95": 0.0010309599933862046,
+        "bet_distribution_pct": {
+          "bet_min": 100.0
+        },
+        "buy_distribution_pct": {
+          "none": 100.0
+        }
+      }
+    },
+    "all": {
+      "mc": {
+        "log_reward_mean": -0.005205274772037465,
+        "log_reward_ci95": 0.00346190340517324,
+        "delta_mean": -3.965,
+        "delta_ci95": 2.067799999999999,
+        "roi_mean": -0.16102405797321134,
+        "roi_ci95": 0.26762936089532735,
+        "net_chips_mean": 603.5,
+        "net_chips_ci95": 206.78,
+        "ruins_mean": 0.0,
+        "ruins_ci95": 0.0,
+        "first_ruin_round_mean": 100.0,
+        "ms_per_round_mean": 0.05317599999898448,
+        "ms_per_round_ci95": 0.0005252800022390147,
+        "bet_distribution_pct": {
+          "bet_10": 22.5,
+          "bet_min": 72.5,
+          "bet_25": 1.5,
+          "bet_all_in": 1.0,
+          "bet_50": 2.5
+        },
+        "buy_distribution_pct": {
+          "pu2": 6.5,
+          "none": 91.0,
+          "pu3": 2.5
+        }
+      },
+      "planner": {
+        "log_reward_mean": 0.00012151146261483471,
+        "log_reward_ci95": 0.0014509203795995548,
+        "delta_mean": 0.15000000000000002,
+        "delta_ci95": 1.47,
+        "roi_mean": 0.015,
+        "roi_ci95": 0.147,
+        "net_chips_mean": 1015.0,
+        "net_chips_ci95": 147.0,
+        "ruins_mean": 0.0,
+        "ruins_ci95": 0.0,
+        "first_ruin_round_mean": 100.0,
+        "ms_per_round_mean": 0.08645599999908882,
+        "ms_per_round_ci95": 0.006248480001158896,
+        "bet_distribution_pct": {
+          "bet_min": 100.0
+        },
+        "buy_distribution_pct": {
+          "none": 100.0
+        }
+      },
+      "basic": {
+        "log_reward_mean": 0.0005608364843537403,
+        "log_reward_ci95": 0.0012962260920619537,
+        "delta_mean": 0.6,
+        "delta_ci95": 1.3719999999999999,
+        "roi_mean": 0.060000000000000005,
+        "roi_ci95": 0.13720000000000002,
+        "net_chips_mean": 1060.0,
+        "net_chips_ci95": 137.2,
+        "ruins_mean": 0.0,
+        "ruins_ci95": 0.0,
+        "first_ruin_round_mean": 100.0,
+        "ms_per_round_mean": 0.040407999999843014,
+        "ms_per_round_ci95": 0.0026851999999053075,
+        "bet_distribution_pct": {
+          "bet_min": 100.0
+        },
+        "buy_distribution_pct": {
+          "none": 100.0
+        }
+      }
+    }
+  },
+  "shared": {
+    "base": {
+      "fixed_mc": {
+        "log_reward_mean": -0.0010542224786359582,
+        "log_reward_ci95": 0.00021778674049016377,
+        "delta_mean": -1.0,
+        "delta_ci95": 0.19600000000000006,
+        "roi_mean": -0.1,
+        "roi_ci95": 0.019600000000000003,
+        "net_chips_mean": 900.0,
+        "net_chips_ci95": 19.6,
+        "ruins_mean": 0.0,
+        "ruins_ci95": 0.0,
+        "first_ruin_round_mean": 100.0,
+        "ms_per_round_mean": 0.0,
+        "ms_per_round_ci95": 0.0,
+        "bet_distribution_pct": {
+          "bet_min": 100.0
+        },
+        "buy_distribution_pct": {
+          "none": 100.0
+        }
+      },
+      "fixed_planner": {
+        "log_reward_mean": 0.0003880448966349158,
+        "log_reward_ci95": 0.0005655415126823324,
+        "delta_mean": 0.39999999999999997,
+        "delta_ci95": 0.5879999999999999,
+        "roi_mean": 0.04,
+        "roi_ci95": 0.058800000000000005,
+        "net_chips_mean": 1040.0,
+        "net_chips_ci95": 58.8,
+        "ruins_mean": 0.0,
+        "ruins_ci95": 0.0,
+        "first_ruin_round_mean": 100.0,
+        "ms_per_round_mean": 0.0,
+        "ms_per_round_ci95": 0.0,
+        "bet_distribution_pct": {
+          "bet_min": 100.0
+        },
+        "buy_distribution_pct": {
+          "none": 100.0
+        }
+      },
+      "survival_rounds_mean": 100.0,
+      "survival_rounds_ci95": 0.0,
+      "survival_win_pct": {
+        "mc": 0.0,
+        "planner": 0.0,
+        "tie": 100.0
+      }
+    },
+    "pu1": {
+      "fixed_mc": {
+        "log_reward_mean": -0.04576791019078787,
+        "log_reward_ci95": 0.04814793866442242,
+        "delta_mean": -13.865,
+        "delta_ci95": 9.927399999999999,
+        "roi_mean": -0.29767306350907635,
+        "roi_ci95": 0.013068834107419311,
+        "net_chips_mean": -386.5,
+        "net_chips_ci95": 992.74,
+        "ruins_mean": 0.5,
+        "ruins_ci95": 0.98,
+        "first_ruin_round_mean": 83.5,
+        "ms_per_round_mean": 0.0,
+        "ms_per_round_ci95": 0.0,
+        "bet_distribution_pct": {
+          "bet_50": 5.5,
+          "bet_min": 58.0,
+          "bet_25": 6.0,
+          "bet_10": 30.5
+        },
+        "buy_distribution_pct": {
+          "none": 92.5,
+          "pu1": 7.5
+        }
+      },
+      "fixed_planner": {
+        "log_reward_mean": -0.0007280198692939488,
+        "log_reward_ci95": 0.00042157037382017584,
+        "delta_mean": -0.7,
+        "delta_ci95": 0.392,
+        "roi_mean": -0.07,
+        "roi_ci95": 0.03919999999999999,
+        "net_chips_mean": 930.0,
+        "net_chips_ci95": 39.2,
+        "ruins_mean": 0.0,
+        "ruins_ci95": 0.0,
+        "first_ruin_round_mean": 100.0,
+        "ms_per_round_mean": 0.0,
+        "ms_per_round_ci95": 0.0,
+        "bet_distribution_pct": {
+          "bet_min": 100.0
+        },
+        "buy_distribution_pct": {
+          "none": 100.0
+        }
+      },
+      "survival_rounds_mean": 83.5,
+      "survival_rounds_ci95": 32.339999999999996,
+      "survival_win_pct": {
+        "mc": 0.0,
+        "planner": 50.0,
+        "tie": 50.0
+      }
+    },
+    "pu2": {
+      "fixed_mc": {
+        "log_reward_mean": -0.12364851549319127,
+        "log_reward_ci95": 0.015474565034717646,
+        "delta_mean": -10.895,
+        "delta_ci95": 0.5193999999999994,
+        "roi_mean": -0.10416251821279102,
+        "roi_ci95": 0.012026481104669069,
+        "net_chips_mean": -89.5,
+        "net_chips_ci95": 51.94,
+        "ruins_mean": 2.0,
+        "ruins_ci95": 0.0,
+        "first_ruin_round_mean": 47.0,
+        "ms_per_round_mean": 0.0,
+        "ms_per_round_ci95": 0.0,
+        "bet_distribution_pct": {
+          "bet_10": 39.5,
+          "bet_min": 47.5,
+          "bet_50": 5.0,
+          "bet_25": 5.0,
+          "bet_all_in": 3.0
+        },
+        "buy_distribution_pct": {
+          "none": 97.0,
+          "pu2": 3.0
+        }
+      },
+      "fixed_planner": {
+        "log_reward_mean": -0.0003019357500754636,
+        "log_reward_ci95": 0.00147327203674545,
+        "delta_mean": -0.27,
+        "delta_ci95": 1.4307999999999998,
+        "roi_mean": -0.03171701112877584,
+        "roi_ci95": 0.13383465818759935,
+        "net_chips_mean": 973.0,
+        "net_chips_ci95": 143.07999999999998,
+        "ruins_mean": 0.0,
+        "ruins_ci95": 0.0,
+        "first_ruin_round_mean": 100.0,
+        "ms_per_round_mean": 0.0,
+        "ms_per_round_ci95": 0.0,
+        "bet_distribution_pct": {
+          "bet_min": 98.5,
+          "bet_10": 1.5
+        },
+        "buy_distribution_pct": {
+          "none": 100.0
+        }
+      },
+      "survival_rounds_mean": 47.0,
+      "survival_rounds_ci95": 7.84,
+      "survival_win_pct": {
+        "mc": 0.0,
+        "planner": 100.0,
+        "tie": 0.0
+      }
+    },
+    "pu3": {
+      "fixed_mc": {
+        "log_reward_mean": -0.01766382494744578,
+        "log_reward_ci95": 0.023326529686860175,
+        "delta_mean": -6.93,
+        "delta_ci95": 4.998,
+        "roi_mean": -0.21558106661190846,
+        "roi_ci95": 0.1797560851294763,
+        "net_chips_mean": 307.0,
+        "net_chips_ci95": 499.8,
+        "ruins_mean": 0.0,
+        "ruins_ci95": 0.0,
+        "first_ruin_round_mean": 100.0,
+        "ms_per_round_mean": 0.0,
+        "ms_per_round_ci95": 0.0,
+        "bet_distribution_pct": {
+          "bet_min": 83.0,
+          "bet_10": 12.5,
+          "bet_50": 3.0,
+          "bet_25": 1.5
+        },
+        "buy_distribution_pct": {
+          "none": 97.0,
+          "pu3": 3.0
+        }
+      },
+      "fixed_planner": {
+        "log_reward_mean": -0.0014584504692465921,
+        "log_reward_ci95": 0.0007934968128299435,
+        "delta_mean": -1.35,
+        "delta_ci95": 0.6859999999999999,
+        "roi_mean": -0.135,
+        "roi_ci95": 0.06860000000000001,
+        "net_chips_mean": 865.0,
+        "net_chips_ci95": 68.6,
+        "ruins_mean": 0.0,
+        "ruins_ci95": 0.0,
+        "first_ruin_round_mean": 100.0,
+        "ms_per_round_mean": 0.0,
+        "ms_per_round_ci95": 0.0,
+        "bet_distribution_pct": {
+          "bet_min": 100.0
+        },
+        "buy_distribution_pct": {
+          "none": 100.0
+        }
+      },
+      "survival_rounds_mean": 100.0,
+      "survival_rounds_ci95": 0.0,
+      "survival_win_pct": {
+        "mc": 0.0,
+        "planner": 0.0,
+        "tie": 100.0
+      }
+    },
+    "all": {
+      "fixed_mc": {
+        "log_reward_mean": -0.037541434079163105,
+        "log_reward_ci95": 0.06522811906092786,
+        "delta_mean": -7.535,
+        "delta_ci95": 7.967399999999999,
+        "roi_mean": -0.14560179428644876,
+        "roi_ci95": 0.11802715459671514,
+        "net_chips_mean": 246.5,
+        "net_chips_ci95": 796.74,
+        "ruins_mean": 0.5,
+        "ruins_ci95": 0.98,
+        "first_ruin_round_mean": 91.0,
+        "ms_per_round_mean": 0.0,
+        "ms_per_round_ci95": 0.0,
+        "bet_distribution_pct": {
+          "bet_10": 28.0,
+          "bet_min": 62.5,
+          "bet_25": 6.0,
+          "bet_50": 2.0,
+          "bet_all_in": 1.5
+        },
+        "buy_distribution_pct": {
+          "pu2": 9.5,
+          "none": 87.5,
+          "pu3": 3.0
+        }
+      },
+      "fixed_planner": {
+        "log_reward_mean": -0.0014705132012735134,
+        "log_reward_ci95": 0.001247926339290705,
+        "delta_mean": -1.35,
+        "delta_ci95": 1.0779999999999998,
+        "roi_mean": -0.135,
+        "roi_ci95": 0.10779999999999999,
+        "net_chips_mean": 865.0,
+        "net_chips_ci95": 107.8,
+        "ruins_mean": 0.0,
+        "ruins_ci95": 0.0,
+        "first_ruin_round_mean": 100.0,
+        "ms_per_round_mean": 0.0,
+        "ms_per_round_ci95": 0.0,
+        "bet_distribution_pct": {
+          "bet_min": 100.0
+        },
+        "buy_distribution_pct": {
+          "none": 100.0
+        }
+      },
+      "survival_rounds_mean": 91.0,
+      "survival_rounds_ci95": 17.64,
+      "survival_win_pct": {
+        "mc": 0.0,
+        "planner": 50.0,
+        "tie": 50.0
+      }
+    }
+  },
+  "report_markdown": "experiments\\artifacts\\report\\tables.md",
+  "figures_dir": "experiments\\artifacts\\report\\figures"
+}

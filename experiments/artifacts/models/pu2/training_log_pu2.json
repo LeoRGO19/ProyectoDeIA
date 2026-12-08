@@ -1,0 +1,496 @@
+{
+  "variant": "pu2",
+  "powers": [
+    "pu2"
+  ],
+  "hands": 300000,
+  "seed": 2226,
+  "replacement": false,
+  "elapsed_seconds": 17.725602699999854,
+  "hands_per_second": 16924.67133994843,
+  "final_states": 1107,
+  "basic_agreement": 0.7058823529411765,
+  "final_model": "experiments\\artifacts\\models\\pu2\\mc_pu2_final.json",
+  "learning_curve": [
+    {
+      "hands": 5000,
+      "mean_log_reward": -0.0931912538144118,
+      "mean_delta": -15.088,
+      "basic_agreement": 0.611764705882353,
+      "states": 746,
+      "epsilon": 0.32986297912378126
+    },
+    {
+      "hands": 10000,
+      "mean_log_reward": -0.04801257438926696,
+      "mean_delta": -7.9912,
+      "basic_agreement": 0.6705882352941176,
+      "states": 846,
+      "epsilon": 0.310884528561191
+    },
+    {
+      "hands": 15000,
+      "mean_log_reward": -0.0605295043617635,
+      "mean_delta": -9.7456,
+      "basic_agreement": 0.6647058823529411,
+      "states": 910,
+      "epsilon": 0.2929979907276792
+    },
+    {
+      "hands": 20000,
+      "mean_log_reward": -0.057413098307556594,
+      "mean_delta": -9.0328,
+      "basic_agreement": 0.6764705882352942,
+      "states": 937,
+      "epsilon": 0.27614054313918573
+    },
+    {
+      "hands": 25000,
+      "mean_log_reward": -0.04782597689576585,
+      "mean_delta": -8.1562,
+      "basic_agreement": 0.6882352941176471,
+      "states": 966,
+      "epsilon": 0.2602529777621459
+    },
+    {
+      "hands": 30000,
+      "mean_log_reward": -0.04353042160756035,
+      "mean_delta": -7.3722,
+      "basic_agreement": 0.7,
+      "states": 992,
+      "epsilon": 0.24527949305844862
+    },
+    {
+      "hands": 35000,
+      "mean_log_reward": -0.03821837430875516,
+      "mean_delta": -6.4514,
+      "basic_agreement": 0.7058823529411765,
+      "states": 1001,
+      "epsilon": 0.2311674979949465
+    },
+    {
+      "hands": 40000,
+      "mean_log_reward": -0.04988944796983334,
+      "mean_delta": -7.7732,
+      "basic_agreement": 0.7058823529411765,
+      "states": 1021,
+      "epsilon": 0.21786742732915593
+    },
+    {
+      "hands": 45000,
+      "mean_log_reward": -0.035099409997800236,
+      "mean_delta": -5.955,
+      "basic_agreement": 0.711764705882353,
+      "states": 1040,
+      "epsilon": 0.20533256752237125
+    },
+    {
+      "hands": 50000,
+      "mean_log_reward": -0.02970540983191567,
+      "mean_delta": -4.7874,
+      "basic_agreement": 0.7,
+      "states": 1046,
+      "epsilon": 0.19351889266875652
+    },
+    {
+      "hands": 55000,
+      "mean_log_reward": -0.038112199179602256,
+      "mean_delta": -6.2642,
+      "basic_agreement": 0.6764705882352942,
+      "states": 1056,
+      "epsilon": 0.18238490986414815
+    },
+    {
+      "hands": 60000,
+      "mean_log_reward": -0.031696415564387806,
+      "mean_delta": -5.4358,
+      "basic_agreement": 0.6705882352941176,
+      "states": 1062,
+      "epsilon": 0.1718915134714593
+    },
+    {
+      "hands": 65000,
+      "mean_log_reward": -0.025320505449751368,
+      "mean_delta": -4.4024,
+      "basic_agreement": 0.6705882352941176,
+      "states": 1067,
+      "epsilon": 0.16200184777083348
+    },
+    {
+      "hands": 70000,
+      "mean_log_reward": -0.031700223560134494,
+      "mean_delta": -5.4014,
+      "basic_agreement": 0.6823529411764706,
+      "states": 1072,
+      "epsilon": 0.1526811775121281
+    },
+    {
+      "hands": 75000,
+      "mean_log_reward": -0.02952192177403144,
+      "mean_delta": -4.5402,
+      "basic_agreement": 0.6764705882352942,
+      "states": 1076,
+      "epsilon": 0.14389676591507938
+    },
+    {
+      "hands": 80000,
+      "mean_log_reward": -0.02119327233288262,
+      "mean_delta": -3.4568,
+      "basic_agreement": 0.6882352941176471,
+      "states": 1080,
+      "epsilon": 0.1356177596886451
+    },
+    {
+      "hands": 85000,
+      "mean_log_reward": -0.02639911921748865,
+      "mean_delta": -4.1748,
+      "basic_agreement": 0.7,
+      "states": 1084,
+      "epsilon": 0.1278150806656859
+    },
+    {
+      "hands": 90000,
+      "mean_log_reward": -0.026377517670802247,
+      "mean_delta": -4.5906,
+      "basic_agreement": 0.6764705882352942,
+      "states": 1084,
+      "epsilon": 0.12046132367237061
+    },
+    {
+      "hands": 95000,
+      "mean_log_reward": -0.02252063605586405,
+      "mean_delta": -3.8286,
+      "basic_agreement": 0.6823529411764706,
+      "states": 1087,
+      "epsilon": 0.11353066027360714
+    },
+    {
+      "hands": 100000,
+      "mean_log_reward": -0.02469646171243498,
+      "mean_delta": -4.1622,
+      "basic_agreement": 0.6764705882352942,
+      "states": 1089,
+      "epsilon": 0.10699874805640604
+    },
+    {
+      "hands": 105000,
+      "mean_log_reward": -0.02309407871398741,
+      "mean_delta": -4.0552,
+      "basic_agreement": 0.6941176470588235,
+      "states": 1092,
+      "epsilon": 0.10084264513257488
+    },
+    {
+      "hands": 110000,
+      "mean_log_reward": -0.025122944631514262,
+      "mean_delta": -4.2898,
+      "basic_agreement": 0.6705882352941176,
+      "states": 1093,
+      "epsilon": 0.09504072956043921
+    },
+    {
+      "hands": 115000,
+      "mean_log_reward": -0.020080351056561294,
+      "mean_delta": -3.3878,
+      "basic_agreement": 0.6764705882352942,
+      "states": 1094,
+      "epsilon": 0.08957262340258375
+    },
+    {
+      "hands": 120000,
+      "mean_log_reward": -0.019763803340730402,
+      "mean_delta": -3.1252,
+      "basic_agreement": 0.6882352941176471,
+      "states": 1095,
+      "epsilon": 0.08441912115288266
+    },
+    {
+      "hands": 125000,
+      "mean_log_reward": -0.01894851842365146,
+      "mean_delta": -3.2378,
+      "basic_agreement": 0.6941176470588235,
+      "states": 1095,
+      "epsilon": 0.07956212228143295
+    },
+    {
+      "hands": 130000,
+      "mean_log_reward": -0.01579419122066081,
+      "mean_delta": -2.768,
+      "basic_agreement": 0.6941176470588235,
+      "states": 1097,
+      "epsilon": 0.07498456766046911
+    },
+    {
+      "hands": 135000,
+      "mean_log_reward": -0.016244106115749425,
+      "mean_delta": -2.5988,
+      "basic_agreement": 0.7,
+      "states": 1098,
+      "epsilon": 0.0706703796479754
+    },
+    {
+      "hands": 140000,
+      "mean_log_reward": -0.013521133299673214,
+      "mean_delta": -2.2342,
+      "basic_agreement": 0.7,
+      "states": 1098,
+      "epsilon": 0.06660440561854267
+    },
+    {
+      "hands": 145000,
+      "mean_log_reward": -0.019069848510273154,
+      "mean_delta": -3.1192,
+      "basic_agreement": 0.7,
+      "states": 1098,
+      "epsilon": 0.06277236474314665
+    },
+    {
+      "hands": 150000,
+      "mean_log_reward": -0.013521214881676985,
+      "mean_delta": -2.2494,
+      "basic_agreement": 0.6941176470588235,
+      "states": 1098,
+      "epsilon": 0.059160797830911806
+    },
+    {
+      "hands": 155000,
+      "mean_log_reward": -0.01542087557486408,
+      "mean_delta": -2.4056,
+      "basic_agreement": 0.6941176470588235,
+      "states": 1099,
+      "epsilon": 0.055757020056698255
+    },
+    {
+      "hands": 160000,
+      "mean_log_reward": -0.013076578383046985,
+      "mean_delta": -2.1824,
+      "basic_agreement": 0.6941176470588235,
+      "states": 1099,
+      "epsilon": 0.05254907640847706
+    },
+    {
+      "hands": 165000,
+      "mean_log_reward": -0.016470625716666406,
+      "mean_delta": -2.8092,
+      "basic_agreement": 0.6941176470588235,
+      "states": 1099,
+      "epsilon": 0.049525699698010184
+    },
+    {
+      "hands": 170000,
+      "mean_log_reward": -0.010255502507128441,
+      "mean_delta": -1.6364,
+      "basic_agreement": 0.7,
+      "states": 1100,
+      "epsilon": 0.04667627098735854
+    },
+    {
+      "hands": 175000,
+      "mean_log_reward": -0.012429526124358051,
+      "mean_delta": -2.2834,
+      "basic_agreement": 0.7,
+      "states": 1100,
+      "epsilon": 0.04399078229222597
+    },
+    {
+      "hands": 180000,
+      "mean_log_reward": -0.01607782512557319,
+      "mean_delta": -2.6866,
+      "basic_agreement": 0.7,
+      "states": 1101,
+      "epsilon": 0.041459801431141266
+    },
+    {
+      "hands": 185000,
+      "mean_log_reward": -0.013878061699965053,
+      "mean_delta": -2.2674,
+      "basic_agreement": 0.7058823529411765,
+      "states": 1101,
+      "epsilon": 0.03907443889701929
+    },
+    {
+      "hands": 190000,
+      "mean_log_reward": -0.010439476217772848,
+      "mean_delta": -2.0306,
+      "basic_agreement": 0.7058823529411765,
+      "states": 1101,
+      "epsilon": 0.036826316634745504
+    },
+    {
+      "hands": 195000,
+      "mean_log_reward": -0.011872281163991364,
+      "mean_delta": -1.8862,
+      "basic_agreement": 0.7,
+      "states": 1102,
+      "epsilon": 0.034707538615122734
+    },
+    {
+      "hands": 200000,
+      "mean_log_reward": -0.010090645305648861,
+      "mean_delta": -1.761,
+      "basic_agreement": 0.7,
+      "states": 1103,
+      "epsilon": 0.032710663101823155
+    },
+    {
+      "hands": 205000,
+      "mean_log_reward": -0.012114160398119828,
+      "mean_delta": -2.0472,
+      "basic_agreement": 0.7,
+      "states": 1103,
+      "epsilon": 0.030828676513947897
+    },
+    {
+      "hands": 210000,
+      "mean_log_reward": -0.011668428782221787,
+      "mean_delta": -2.1286,
+      "basic_agreement": 0.7058823529411765,
+      "states": 1105,
+      "epsilon": 0.029054968792383618
+    },
+    {
+      "hands": 215000,
+      "mean_log_reward": -0.010610212468233775,
+      "mean_delta": -1.8634,
+      "basic_agreement": 0.7058823529411765,
+      "states": 1105,
+      "epsilon": 0.02738331018344057
+    },
+    {
+      "hands": 220000,
+      "mean_log_reward": -0.00851545768641942,
+      "mean_delta": -1.5536,
+      "basic_agreement": 0.7058823529411765,
+      "states": 1105,
+      "epsilon": 0.025807829358229527
+    },
+    {
+      "hands": 225000,
+      "mean_log_reward": -0.012218028971286437,
+      "mean_delta": -2.1594,
+      "basic_agreement": 0.7058823529411765,
+      "states": 1105,
+      "epsilon": 0.024322992790925233
+    },
+    {
+      "hands": 230000,
+      "mean_log_reward": -0.007306544810055391,
+      "mean_delta": -1.3744,
+      "basic_agreement": 0.7058823529411765,
+      "states": 1106,
+      "epsilon": 0.022923585323488208
+    },
+    {
+      "hands": 235000,
+      "mean_log_reward": -0.00896708711522797,
+      "mean_delta": -1.593,
+      "basic_agreement": 0.7058823529411765,
+      "states": 1106,
+      "epsilon": 0.021604691848583078
+    },
+    {
+      "hands": 240000,
+      "mean_log_reward": -0.0095406364046481,
+      "mean_delta": -1.565,
+      "basic_agreement": 0.7058823529411765,
+      "states": 1107,
+      "epsilon": 0.020361680046357033
+    },
+    {
+      "hands": 245000,
+      "mean_log_reward": -0.008643568462449616,
+      "mean_delta": -1.4248,
+      "basic_agreement": 0.7058823529411765,
+      "states": 1107,
+      "epsilon": 0.019190184114447468
+    },
+    {
+      "hands": 250000,
+      "mean_log_reward": -0.008693593523095343,
+      "mean_delta": -1.4046,
+      "basic_agreement": 0.7058823529411765,
+      "states": 1107,
+      "epsilon": 0.018086089434073107
+    },
+    {
+      "hands": 255000,
+      "mean_log_reward": -0.009301403673845748,
+      "mean_delta": -1.4562,
+      "basic_agreement": 0.7058823529411765,
+      "states": 1107,
+      "epsilon": 0.017045518118350176
+    },
+    {
+      "hands": 260000,
+      "mean_log_reward": -0.007966409060382576,
+      "mean_delta": -1.4594,
+      "basic_agreement": 0.7058823529411765,
+      "states": 1107,
+      "epsilon": 0.01606481539207838
+    },
+    {
+      "hands": 265000,
+      "mean_log_reward": -0.005785360293901522,
+      "mean_delta": -1.0608,
+      "basic_agreement": 0.7058823529411765,
+      "states": 1107,
+      "epsilon": 0.015140536755155918
+    },
+    {
+      "hands": 270000,
+      "mean_log_reward": -0.003985654785852229,
+      "mean_delta": -0.7558,
+      "basic_agreement": 0.7058823529411765,
+      "states": 1107,
+      "epsilon": 0.014269435884539673
+    },
+    {
+      "hands": 275000,
+      "mean_log_reward": -0.008705187834719779,
+      "mean_delta": -1.4548,
+      "basic_agreement": 0.7058823529411765,
+      "states": 1107,
+      "epsilon": 0.013448453232257431
+    },
+    {
+      "hands": 280000,
+      "mean_log_reward": -0.0087736330617682,
+      "mean_delta": -1.5838,
+      "basic_agreement": 0.7058823529411765,
+      "states": 1107,
+      "epsilon": 0.012674705279426653
+    },
+    {
+      "hands": 285000,
+      "mean_log_reward": -0.008185368954584693,
+      "mean_delta": -1.473,
+      "basic_agreement": 0.7058823529411765,
+      "states": 1107,
+      "epsilon": 0.011945474408536057
+    },
+    {
+      "hands": 290000,
+      "mean_log_reward": -0.005903593759860972,
+      "mean_delta": -1.0772,
+      "basic_agreement": 0.7058823529411765,
+      "states": 1107,
+      "epsilon": 0.011258199358418923
+    },
+    {
+      "hands": 295000,
+      "mean_log_reward": -0.008178989611530931,
+      "mean_delta": -1.3792,
+      "basic_agreement": 0.7058823529411765,
+      "states": 1107,
+      "epsilon": 0.010610466228392923
+    },
+    {
+      "hands": 300000,
+      "mean_log_reward": -0.009143515684116291,
+      "mean_delta": -1.4666,
+      "basic_agreement": 0.7058823529411765,
+      "states": 1107,
+      "epsilon": 0.01
+    }
+  ]
+}

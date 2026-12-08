@@ -10,7 +10,7 @@ El trabajo se divide en **tres bloques**, uno por persona. Cada bloque agrupa fa
 |---|---|---|---|
 | Común | 0 Contratos y reglas | **Lista** | |
 | **A · Juego** | 1 Juego base → 2 Fichas → 3 Power-ups | Completo | No depende de otros |
-| **B · Agentes** | 4 Monte Carlo → 5 Planificador → 7 Evaluación | Pendiente | `Blackjack-v1` y reglas de la fase 0, hasta que A termine |
+| **B · Agentes** | 4 Monte Carlo → 5 Planificador → 7 Evaluación | Completo | `Blackjack-v1` y reglas de la fase 0, hasta que A termine |
 | **C · Visual** | 6 Gráficos → 8 Duelo y entrega | Pendiente | Ronda de ejemplo y agente aleatorio |
 
 **Puntos de encuentro:**
@@ -109,12 +109,12 @@ El trabajo se divide en **tres bloques**, uno por persona. Cada bloque agrupa fa
 
 **Objetivo:** aprender jugando.
 
-- [ ] 4.1 First-Visit MC Control con política epsilon-greedy en `mc_control.py`.
-- [ ] 4.2 Validar primero con `Blackjack-v1` de Gymnasium.
-- [ ] 4.3 Guardar y cargar la tabla Q.
-- [ ] 4.4 Ampliar el estado y las acciones para los power-ups.
-- [ ] 4.5 Recompensa: logaritmo del capital final de la mano sobre el inicial, incluyendo el precio pagado.
-- [ ] 4.6 Aprender la apuesta según el saldo (por tramos) y un conteo de cartas.
+- [x] 4.1 First-Visit MC Control con política epsilon-greedy en `mc_control.py`.
+- [x] 4.2 Validar primero con `Blackjack-v1` de Gymnasium.
+- [x] 4.3 Guardar y cargar la tabla Q.
+- [x] 4.4 Ampliar el estado y las acciones para los power-ups.
+- [x] 4.5 Recompensa: logaritmo del capital final de la mano sobre el inicial, incluyendo el precio pagado.
+- [x] 4.6 Aprender la apuesta según el saldo (por tramos) y un conteo de cartas.
 
 **Terminada cuando:** en el juego base su política se acerca a la estrategia básica.
 
@@ -122,11 +122,11 @@ El trabajo se divide en **tres bloques**, uno por persona. Cada bloque agrupa fa
 
 **Objetivo:** calcular la mejor acción en cada turno, sin entrenamiento.
 
-- [ ] 5.1 Árbol MAX/CHANCE (expectimax) en `planner.py`.
-- [ ] 5.2 Modo con reemplazo y modo con conteo de cartas no vistas.
-- [ ] 5.3 Caché de estados y medición del tiempo por decisión.
-- [ ] 5.4 Valorar la compra y el uso de cada power-up.
-- [ ] 5.5 Elegir la apuesta con un criterio que considere el riesgo (por ejemplo, Kelly), no solo la ganancia esperada.
+- [x] 5.1 Árbol MAX/CHANCE (expectimax) en `planner.py`.
+- [x] 5.2 Modo con reemplazo y modo con conteo de cartas no vistas.
+- [x] 5.3 Caché de estados y medición del tiempo por decisión.
+- [x] 5.4 Valorar la compra y el uso de cada power-up.
+- [x] 5.5 Elegir la apuesta con un criterio que considere el riesgo (por ejemplo, Kelly), no solo la ganancia esperada.
 
 **Terminada cuando:** con reemplazo reproduce la estrategia óptima y su latencia está medida.
 
@@ -150,12 +150,12 @@ Ubicación propuesta: carpeta `ui/`. `play.py` queda como punto de entrada.
 
 **Objetivo:** obtener resultados comparables.
 
-- [ ] 7.1 Control: ambos agentes con reemplazo y la misma observación.
-- [ ] 7.2 Piloto para medir el costo de cómputo. Revisar con él los precios y el límite de 5 manos.
-- [ ] 7.3 Entrenar MC hasta 300.000 manos por variante (base, PU1, PU2 y PU3), guardando puntos intermedios.
-- [ ] 7.4 Congelar las políticas (epsilon = 0) y usar semillas nuevas.
-- [ ] 7.5 Evaluar 30 réplicas de 10.000 rondas, en mesas separadas y en mesa compartida.
-- [ ] 7.6 Medir retorno con IC del 95 %, aprendizaje, latencia, memoria, capital y ruina, además de la distribución de apuestas y el retorno por ficha apostada.
+- [x] 7.1 Control: ambos agentes con reemplazo y la misma observación.
+- [x] 7.2 Piloto para medir el costo de cómputo. Revisar con él los precios y el límite de 5 manos.
+- [x] 7.3 Entrenar MC hasta 300.000 manos por variante (base, PU1, PU2 y PU3), guardando puntos intermedios.
+- [x] 7.4 Congelar las políticas (epsilon = 0) y usar semillas nuevas.
+- [x] 7.5 Evaluar 30 réplicas de 10.000 rondas, en mesas separadas y en mesa compartida.
+- [x] 7.6 Medir retorno con IC del 95 %, aprendizaje, latencia, memoria, capital y ruina, además de la distribución de apuestas y el retorno por ficha apostada.
 
 **Terminada cuando:** un solo comando regenera las tablas y los gráficos.
 
