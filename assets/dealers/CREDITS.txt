@@ -1,0 +1,3 @@
+linus.jpg: "LinuxCon Europe Linus Torvalds 03.jpg" (versión completa, sin recorte), Wikimedia Commons. Foto de Krd. Licencia CC BY-SA 4.0
+(https://creativecommons.org/licenses/by-sa/4.0/): hay que atribuir al autor y compartir las obras derivadas con la misma licencia.
+julio.png y pepe.jpg: fotos aportadas por el autor del proyecto, solo para uso interno del trabajo académico.
