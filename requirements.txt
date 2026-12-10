@@ -2,3 +2,4 @@ gymnasium==1.4.0
 numpy
 pytest
 matplotlib
+pygame-ce>=2.5

@@ -2,7 +2,7 @@
 
 Comparativa en Blackjack: **Monte Carlo Control** frente a un **planificador de valor esperado**.
 
-> Estado: fase 0, [bloque A (juego, fichas y power-ups)](docs/BloqueA/README.md) y [bloque B (agentes, entrenamiento y evaluación)](docs/BloqueB/README.md) completos. El plan está en [`PLAN.md`](PLAN.md).
+> Estado: fase 0, [bloque A (juego, fichas y power-ups)](docs/BloqueA/README.md) y [bloque B (agentes, entrenamiento y evaluación)](docs/BloqueB/README.md) completos.
 
 ## Estructura
 
@@ -23,9 +23,11 @@ Comparativa en Blackjack: **Monte Carlo Control** frente a un **planificador de 
 | ├ `basic.py` | Estrategia básica de referencia |
 | ├ `mc_control.py` | Monte Carlo Control |
 | └ `planner.py` | Planificador MAX/CHANCE |
+| `ui/` | Interfaz en pygame (menús, mesa, animaciones, modo espectador) |
+| `play.py` | Punto de entrada de la interfaz |
+| `assets/` | Cartas, mesa, fichas, botones, pantallas, sonidos y fuentes |
 | `experiments/` | `train.py`, `evaluate.py`, `analyze.py` y `configs/` |
 | `tests/` | Pruebas |
-| `third_party/` | Blackjack de Gymnasium (licencia MIT), solo como referencia |
 
 ## Instalación
 
@@ -34,6 +36,18 @@ python -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 ```
+
+## Jugar
+
+```bash
+python play.py            # intro, modo, baraja y crupier
+python play.py --skip     # sin intro
+python play.py --seed 7   # repite la misma partida
+```
+
+Modos: tú contra el crupier, Monte Carlo, planificador, o los dos agentes en la misma mesa. En la mesa, `H` pide carta,
+`S` se planta, `Espacio` pausa el modo espectador, `M` silencia la música, `F11` alterna pantalla completa y `Esc` vuelve al menú.
+Las partidas con agentes usan el modelo `experiments/artifacts/models/all/mc_all_final.json`.
 
 ## Orden de desarrollo
 
@@ -48,5 +62,3 @@ pip install -r requirements.txt
 El entorno parte del Blackjack de [Gymnasium](https://github.com/Farama-Foundation/Gymnasium) (Farama Foundation), versión 1.4.0.
 
 - [Documentación de Blackjack-v1](https://gymnasium.farama.org/environments/toy_text/blackjack/)
-- [Código original](https://github.com/Farama-Foundation/Gymnasium/blob/v1.4.0/gymnasium/envs/toy_text/blackjack.py), copiado en `third_party/gymnasium_blackjack.py`
-- Licencia MIT: [`third_party/LICENSE`](third_party/LICENSE)

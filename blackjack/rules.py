@@ -1,4 +1,4 @@
-"""Constantes y cálculos de las reglas acordadas en la fase 0 (ver PLAN.md)."""
+"""Constantes y cálculos de las reglas acordadas en la fase 0."""
 
 import math
 from enum import Enum
