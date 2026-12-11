@@ -21,11 +21,11 @@ def test_replaced_two_card_21_ties_dealer_21():
 
 def test_odd_shield_loss():
     t = game([10, 10, 6, 9])
-    t.chips[0] = 101
+    t.chips[0] = 1011
     for action in [A.BET_25, A.BUY_SHIELD, A.USE_SHIELD, A.STAND]:
         t.step(action)
     r = t.history[-1][0]
-    assert (r.bet, r.price, r.delta, r.after) == (25, 7, -20, 81)
+    assert (r.bet, r.price, r.delta, r.after) == (253, 71, -198, 813)
 
 
 def test_simultaneous_duel_ruin():

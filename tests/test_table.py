@@ -26,7 +26,7 @@ def test_s17_and_public_information():
     assert obs.rival_hand == (9, 7) and obs.hole_card is None and sum(obs.seen) == 5
     t.step(A.STAND)
     t.step(A.STAND)
-    assert t.dealer == [1, 6] and t.chips == [1010, 750] and sum(t.seen) == 6
+    assert t.dealer == [1, 6] and t.chips == [1100, 750] and sum(t.seen) == 6
     t.start_round()
     assert t.seat == 1 and t.observation().rival_bet_level is None
 

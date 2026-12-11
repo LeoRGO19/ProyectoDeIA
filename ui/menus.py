@@ -248,8 +248,11 @@ class DealerScene(Scene):
         for c in self.cards:
             if c.handle(ev):
                 self.app.settings.dealer = c.tag
-                from ui.game import GameScene
-                self.app.goto(GameScene(self.app))
+                if self.app.settings.rounds_preset:
+                    from ui.game import GameScene
+                    self.app.goto(GameScene(self.app))
+                else:
+                    self.app.goto(LimitScene(self.app))
 
     def draw(self, surf) -> None:
         surf.blit(self.bg, (0, 0))
@@ -257,13 +260,86 @@ class DealerScene(Scene):
             c.draw(surf)
 
 
-class EndScene(Scene):
-    """Resultados finales. rows: una lista de (nombre, avatar, datos) por jugador."""
+class LimitScene(Scene):
+    """Se escribe por teclado cuántas manos se juegan antes de mostrar las estadísticas finales."""
+    MAX_DIGITS = 5
 
-    def __init__(self, app, players: list[dict], winner: int | None) -> None:
+    def __init__(self, app) -> None:
+        super().__init__(app)
+        self.bg = self.res.background("screens/limit_bg.png")
+        self.text = ""
+        self.time = 0.0
+        self.shake = 0.0
+
+    def update(self, dt: float) -> None:
+        self.time += dt
+        self.shake = max(0.0, self.shake - dt)
+
+    def confirm(self) -> None:
+        value = int(self.text) if self.text else 0
+        if self.text and value < 1:
+            self.shake = 0.3                      # 0 no es un límite válido
+            self.res.play("ui/error")
+            return
+        self.res.play("ui/confirm")
+        self.app.settings.rounds = value or None  # vacío = sin límite
+        from ui.game import GameScene
+        self.app.goto(GameScene(self.app))
+
+    def handle(self, ev) -> None:
+        if ev.type != pygame.KEYDOWN:
+            return
+        if ev.key == pygame.K_ESCAPE:
+            self.app.goto(DealerScene(self.app))
+        elif ev.key in (pygame.K_RETURN, pygame.K_KP_ENTER):
+            self.confirm()
+        elif ev.key == pygame.K_BACKSPACE:
+            self.text = self.text[:-1]
+        elif ev.unicode.isdigit() and len(self.text) < self.MAX_DIGITS:
+            self.text += ev.unicode
+            self.res.play("ui/click", 0.4)
+
+    def draw(self, surf) -> None:
+        surf.blit(self.bg, (0, 0))
+        box = pygame.Rect(0, 0, 420, 120)
+        box.center = (640, 360)
+        box.x += int(6 * self.shake / 0.3 * (1 if int(self.time * 40) % 2 else -1))
+        shadow = pygame.Surface((box.w + 16, box.h + 16), pygame.SRCALPHA)
+        pygame.draw.rect(shadow, (0, 0, 0, 90), shadow.get_rect(), border_radius=24)
+        surf.blit(shadow, (box.x - 4, box.y + 4))
+        field = pygame.Surface(box.size, pygame.SRCALPHA)
+        pygame.draw.rect(field, (16, 10, 5, 245), field.get_rect(), border_radius=20)
+        pygame.draw.rect(field, (*GOLD, 255), field.get_rect(), width=3, border_radius=20)
+        surf.blit(field, box)
+        if self.text:
+            num = self.res.text("mono", 64, self.text, (246, 236, 208), shadow=True)
+        else:
+            num = self.res.text("sans", 30, "NO LIMIT", (150, 140, 110))
+        rect = num.get_rect(center=box.center)
+        surf.blit(num, rect)
+        if int(self.time * 2) % 2 == 0:                     # cursor parpadeante
+            x = rect.right + 6 if self.text else box.centerx - 4
+            pygame.draw.rect(surf, GOLD, (x, box.centery - 30, 4, 60))
+        t = self.res.text("sans", 18, "Enter a number and press Enter", (235, 225, 190))
+        surf.blit(t, t.get_rect(center=(640, 460)))
+
+
+def pct(n: int, d: int) -> str:
+    return f"{100 * n / d:.0f}%" if d else "-"
+
+
+def count_pct(n: int, d: int) -> str:
+    return f"{n} ({pct(n, d)})"
+
+
+class EndScene(Scene):
+    """Estadísticas finales por jugador, en tres bloques: resultados, apuestas y power-ups."""
+
+    def __init__(self, app, players: list[dict], winner: int | None, rounds: int = 0, limit_hit: bool = False) -> None:
         super().__init__(app)
         self.bg = self.res.background("screens/end_bg.png")
         self.players, self.winner = players, winner
+        self.rounds, self.limit_hit = rounds, limit_hit
         self.time = 0.0
 
     def handle(self, ev) -> None:
@@ -274,29 +350,92 @@ class EndScene(Scene):
     def update(self, dt: float) -> None:
         self.time += dt
 
+    def blocks(self) -> list[tuple[str, list[tuple[str, list[str]]]]]:
+        P = self.players
+        n = lambda p: p["played"]
+        return [
+            ("RESULTS", [
+                ("Final chips", [str(p["chips"]) for p in P]),
+                ("Net result", [f"{p['net']:+d}" for p in P]),
+                ("Hands played", [str(n(p)) for p in P]),
+                ("Won", [count_pct(p["won"], n(p)) for p in P]),
+                ("Lost", [count_pct(p["lost"], n(p)) for p in P]),
+                ("Pushes", [count_pct(p["push"], n(p)) for p in P]),
+                ("Blackjacks", [count_pct(p["bj"], n(p)) for p in P]),
+                ("Busts", [count_pct(p["bust"], n(p)) for p in P]),
+                ("Avg decision", [f"{p['think']:.2f} ms" if p["think"] is not None else "-" for p in P]),
+            ]),
+            ("BETS", [(label, [count_pct(p["bets"][key], n(p)) for p in P]) for key, label in
+                      (("bet_min", "Minimum"), ("bet_10", "10%"), ("bet_25", "25%"), ("bet_50", "50%"),
+                       ("bet_all_in", "All in"))]),
+            ("POWER-UPS", [
+                ("Bought", [count_pct(p["bought"], n(p)) for p in P]),
+                ("X-Ray", [str(p["pu"]["xray"]) for p in P]),
+                ("Swap", [str(p["pu"]["swap"]) for p in P]),
+                ("Shield", [str(p["pu"]["shield"]) for p in P]),
+                ("Used", [str(p["used"]) for p in P]),
+                ("Chips spent", [str(p["spent"]) for p in P]),
+            ]),
+        ]
+
+    def draw_block(self, surf, rect: pygame.Rect, title: str, rows) -> None:
+        res = self.res
+        shadow = pygame.Surface((rect.w + 12, rect.h + 12), pygame.SRCALPHA)
+        pygame.draw.rect(shadow, (0, 0, 0, 90), shadow.get_rect(), border_radius=20)
+        surf.blit(shadow, (rect.x - 2, rect.y + 4))
+        panel = pygame.Surface(rect.size, pygame.SRCALPHA)
+        for row in range(rect.h):
+            k = row / rect.h
+            pygame.draw.line(panel, (int(96 * (1 - k) + 58 * k), int(62 * (1 - k) + 36 * k), int(32 * (1 - k) + 18 * k)),
+                             (0, row), (rect.w, row))
+        mask = pygame.Surface(rect.size, pygame.SRCALPHA)
+        pygame.draw.rect(mask, (255, 255, 255, 255), mask.get_rect(), border_radius=18)
+        panel.blit(mask, (0, 0), special_flags=pygame.BLEND_RGBA_MIN)
+        pygame.draw.rect(panel, (*GOLD, 255), panel.get_rect(), width=3, border_radius=18)
+        surf.blit(panel, rect)
+        t = res.text("sans", 17, title, GOLD, shadow=True)
+        surf.blit(t, t.get_rect(center=(rect.centerx, rect.top + 24)))
+        count = len(self.players)
+        label_w = 120
+        col_w = (rect.w - label_w - 24) // count
+        for i, p in enumerate(self.players):                       # nombres de los jugadores
+            x = rect.left + label_w + 12 + col_w * i + col_w // 2
+            hdr = res.text("sans", 13, p["name"], (246, 236, 208))
+            surf.blit(hdr, hdr.get_rect(center=(x, rect.top + 54)))
+        pygame.draw.line(surf, (*GOLD, 120), (rect.left + 16, rect.top + 68), (rect.right - 16, rect.top + 68), 1)
+        y = rect.top + 88
+        for label, values in rows:
+            lab = res.text("sans", 14, label, (222, 196, 120))
+            surf.blit(lab, lab.get_rect(midleft=(rect.left + 18, y)))
+            for i, v in enumerate(values):
+                x = rect.left + label_w + 12 + col_w * i + col_w // 2
+                box = pygame.Rect(0, 0, col_w - 8, 24)
+                box.center = (x, y)
+                pygame.draw.rect(surf, (16, 10, 5), box, border_radius=8)
+                txt = res.text("mono", 14, v, (246, 236, 208))
+                surf.blit(txt, txt.get_rect(center=box.center))
+            y += 30
+
     def draw(self, surf) -> None:
         surf.blit(self.bg, (0, 0))
+        res = self.res
         if len(self.players) > 1:
             banner = "banner_draw" if self.winner is None else "banner_winner"
-            surf.blit(self.res.image(f"ui/{banner}.png", 0.75), (490, 196))
-        panel = self.res.image("screens/end_panel.png")
-        px, py = (260, 318)
-        surf.blit(panel, (px, py))
-        rows = ("chips", "net", "won", "lost", "broke")
-        for col, p in enumerate(self.players):
-            x0 = px + (290 if col == 0 else 520)
-            head = self.res.text("sans", 16, p["name"], GOLD)
-            surf.blit(head, head.get_rect(center=(x0 + 100, py + 30)))
-            for r, key in enumerate(rows):
-                val = p[key]
-                txt = f"{val:+d}" if key == "net" else str(val)
-                t = self.res.text("mono", 18, txt, (246, 236, 208))
-                surf.blit(t, t.get_rect(center=(x0 + 100, py + 74 + 56 * r)))
+            surf.blit(res.image(f"ui/{banner}.png", 0.55), res.image(f"ui/{banner}.png", 0.55).get_rect(center=(640, 218)))
         if len(self.players) == 1:
-            msg = "You went broke. The house wins" if self.players[0]["chips"] < 10 else "Thanks for playing"
+            msg = "You went broke. The house wins" if self.players[0]["chips"] < 100 else f"Thanks for playing: {self.rounds} hands"
+        elif self.winner is not None and self.limit_hit:
+            msg = f"{self.players[self.winner]['name']} finished with more chips after {self.rounds} hands"
         elif self.winner is not None:
             msg = f"{self.players[self.winner]['name']} outlasted the other gambler"
         else:
             msg = "Nobody beat the house"
-        t = self.res.text("sans", 20, msg, GOLD)
-        surf.blit(t, t.get_rect(center=(640, 300)))
+        t = res.text("sans", 18, msg, GOLD)
+        surf.blit(t, t.get_rect(center=(640, 262)))
+        blocks = self.blocks()
+        width = 350 if len(self.players) > 1 else 330
+        gap = 24
+        x0 = 640 - (3 * width + 2 * gap) // 2
+        for i, (title, rows) in enumerate(blocks):
+            rect = pygame.Rect(x0 + i * (width + gap), 292, width, 88 + 30 * 8 + 28)
+            self.draw_block(surf, rect, title, rows)

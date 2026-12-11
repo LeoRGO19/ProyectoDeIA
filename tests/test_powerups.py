@@ -34,10 +34,10 @@ def test_replace_last_even_after_bust(bust):
     assert t.observation().hand[-1] == (3 if bust else 9)
     assert A.USE_REPLACE not in t.legal_actions()
     t.step(A.STAND)
-    assert t.chips == [960]
+    assert t.chips == [1050]
 
 
-@pytest.mark.parametrize("active,win,delta", [(True, False, -75), (False, False, -80), (True, True, -60)])
+@pytest.mark.parametrize("active,win,delta", [(True, False, -120), (False, False, -170), (True, True, 30)])
 def test_shield(active, win, delta):
     t = game([10, 10, 9 if win else 6, 8], powers=[P.SHIELD])
     t.step(A.BET_MIN)

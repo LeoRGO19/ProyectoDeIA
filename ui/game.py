@@ -20,7 +20,7 @@ from blackjack.rules import INITIAL_CHIPS, MIN_BET, Action, Phase, PowerUp, bet_
 from blackjack.table import Table
 from ui.app import Scene
 from ui.resources import GOLD, H, W
-from ui.widgets import ImageButton
+from ui.widgets import ChipChoice, DrinkChoice, ImageButton, TextChoice
 
 MODEL = Path(__file__).resolve().parent.parent / "experiments" / "artifacts" / "models" / "all" / "mc_all_final.json"
 
@@ -36,7 +36,7 @@ CHIP_VALUES = (1000, 500, 100, 50, 10, 1)
 AGENT_INFO = {
     "monte_carlo": ("MONTE CARLO", "agents/monte_carlo.png"),
     "planner": ("PLANNER", "agents/planner.png"),
-    "you": ("YOU", None),
+    "you": ("YOU", "agents/you.png"),
 }
 
 
@@ -150,6 +150,7 @@ class GameScene(Scene):
         self.seed = st.seed
         self.rng = random.Random(self.seed ^ 0x5EED)
         self.mode = st.mode
+        self.limit = st.rounds
         kinds = {"you": ["you"], "monte_carlo": ["monte_carlo"], "planner": ["planner"],
                  "both": ["monte_carlo", "planner"]}[self.mode]
         self.kinds = kinds
@@ -158,6 +159,7 @@ class GameScene(Scene):
         self.table = Table(players=len(kinds), seed=self.seed, mode="survival")
         xs = [640] if len(kinds) == 1 else [346, 806]
         self.seats = [Seat(i, xs[i], k) for i, k in enumerate(kinds)]
+        self.stats = [self.new_stats() for _ in kinds]
         self.table_img = res_bg = self.res.background(f"table/table_{len(kinds)}p.png")
         self.dealer_cards: list[CardSprite] = []
         self.leaving: list[CardSprite] = []      # cartas que salen de la mesa (swap)
@@ -179,20 +181,37 @@ class GameScene(Scene):
         self.after_round = 0.0
         self.pre_buy: Action | None = None      # compra elegida antes de apostar (solo humano)
         self.pre_done = False
+        self.menu_title = ""
+        self.menu_rect: pygame.Rect | None = None
         self.ending = False
         self.buttons: list[ImageButton] = []
         self.button_key = None
-        self.menu_btn = ImageButton(self.res, "spectator", "spec_menu", center=(80, 342), tag="menu")
+        self.menu_btn = ImageButton(self.res, "spectator", "spec_menu", center=(1200, 632), tag="menu", scale=0.6)
         self.spec = []
-        self.compact = not self.human and len(kinds) == 1      # un solo agente: controles pequeños en la esquina
-        if not self.human:
-            if self.compact:
-                y, xs, sc = 632, (1040, 1086, 1132, 1178), 0.6
-            else:
-                y, xs, sc = 342, (530, 610, 690, 770), 1.0
+        if not self.human:        # controles de simulación pequeños, en la esquina inferior derecha
             tags = (("spec_slower", "slower"), ("spec_pause", "pause"), ("spec_faster", "faster"), ("spec_restart", "restart"))
-            self.spec = [ImageButton(self.res, "spectator", name, center=(x, y), tag=tag, scale=sc)
-                         for (name, tag), x in zip(tags, xs)]
+            self.spec = [ImageButton(self.res, "spectator", name, center=(x, 632), tag=tag, scale=0.6)
+                         for (name, tag), x in zip(tags, (1016, 1062, 1108, 1154))]
+
+    @staticmethod
+    def new_stats() -> dict:
+        return {"played": 0, "won": 0, "lost": 0, "push": 0, "bj": 0, "bust": 0, "think": [],
+                "bets": {a: 0 for a in ("bet_min", "bet_10", "bet_25", "bet_50", "bet_all_in")},
+                "bought": 0, "pu": {"xray": 0, "swap": 0, "shield": 0}, "used": 0, "spent": 0}
+
+    def record(self, s: int, result, name: str) -> None:
+        """Acumula las estadísticas de una mano terminada."""
+        st, hand = self.stats[s], self.table.hands[s]
+        st["played"] += 1
+        st["won" if result.outcome > 0 else "lost" if result.outcome < 0 else "push"] += 1
+        st["bj"] += name == "blackjack"
+        st["bust"] += name == "bust"
+        st["bets"][hand.level.value] += 1
+        if hand.power is not None:
+            st["bought"] += 1
+            st["pu"][{PowerUp.XRAY: "xray", PowerUp.REPLACE: "swap", PowerUp.SHIELD: "shield"}[hand.power]] += 1
+            st["spent"] += hand.paid
+            st["used"] += bool(hand.used)
 
     # ------------------------------------------------------------------ agentes
     @staticmethod
@@ -235,6 +254,8 @@ class GameScene(Scene):
             elif kind == "card":
                 self.push(0.42, lambda s=seat, d=d: self.on_card(s, d))
             elif kind == "action":
+                if self.agents[seat] is not None:
+                    self.stats[seat]["think"].append(d["seconds"])
                 self.push(0.45, lambda s=seat, d=d: self.on_action(s, d))
             elif kind == "replace":
                 self.push(0.9, lambda s=seat, d=d: self.on_replace(s, d))
@@ -337,6 +358,7 @@ class GameScene(Scene):
             name = "lose"
         else:
             name = "push"
+        self.record(s, result, name)
         seat.banner = (name, f"{d['delta']:+d}", 0.0)
         seat.chips = d["chips"] + d["reload"]
         seat.balance_flash = 1.0
@@ -406,7 +428,7 @@ class GameScene(Scene):
         """Se llama cuando no hay animaciones: el siguiente agente actúa o se esperan los botones."""
         t = self.table
         if t.phase is None:
-            if t.finished:
+            if t.finished or (self.limit and t.round >= self.limit):
                 if self.after_round >= 1.2:
                     self.finish()
             elif not self.human:
@@ -442,14 +464,14 @@ class GameScene(Scene):
         last = t.history[-1] if t.history else ()
         players = []
         for i, k in enumerate(self.kinds):
-            results = [r[i] for r in t.history]
-            players.append({
-                "name": AGENT_INFO[k][0], "chips": t.chips[i],
-                "net": t.chips[i] - INITIAL_CHIPS,
-                "won": sum(r.outcome > 0 for r in results), "lost": sum(r.outcome < 0 for r in results),
-                "broke": sum(r.ruined for r in results),
-            })
-        self.app.goto(EndScene(self.app, players, t.winner))
+            st = self.stats[i]
+            think = st["think"]
+            players.append({**st, "name": AGENT_INFO[k][0], "chips": t.chips[i], "net": t.chips[i] - INITIAL_CHIPS,
+                            "think": 1000 * sum(think) / len(think) if think else None})
+        winner, limit_hit = t.winner, not t.finished
+        if limit_hit and len(self.kinds) == 2 and t.chips[0] != t.chips[1]:
+            winner = 0 if t.chips[0] > t.chips[1] else 1          # al llegar al límite gana quien tiene más fichas
+        self.app.goto(EndScene(self.app, players, winner, t.round, limit_hit))
 
     # ------------------------------------------------------------------ eventos de entrada
     def can_buy_any(self) -> bool:
@@ -488,6 +510,8 @@ class GameScene(Scene):
                 order.append(Action.USE_REPLACE)
             if hand.power == PowerUp.SHIELD:
                 order.append(Action.USE_SHIELD)
+        if t.phase == Phase.BET:
+            return self.menu_buttons(order, legal, names)
         btns = [ImageButton(self.res, "buttons", names[a], tag=a, enabled=a in legal) for a in order]
         total = sum(b.rect.w for b in btns) + 16 * (len(btns) - 1)
         x = 640 - total // 2
@@ -495,6 +519,25 @@ class GameScene(Scene):
             b.rect.topleft = (x, 310)
             x += b.rect.w + 16
         return btns
+
+    def menu_buttons(self, order, legal, names) -> list:
+        """Compra y apuesta: lista compacta en un panel lateral derecho, fuera de la zona de cartas."""
+        t = self.table
+        chips = t.chips[t.seat]
+        x, y0, step = 205, 424, 44
+        if order[0] in PURCHASES:
+            self.menu_title = "POWER-UP"
+            labels = {Action.BUY_XRAY: "X-Ray", Action.BUY_REPLACE: "Swap", Action.BUY_SHIELD: "Shield"}
+            out = [DrinkChoice(self.res, a, names[a], labels[a], price(PURCHASES[a], chips), (x, y0 + i * step), a in legal)
+                   for i, a in enumerate(order[:3])]
+            out.append(TextChoice(self.res, Action.BUY_NONE, "No power-up", (x, y0 + 3 * step + 4)))
+            return out
+        self.menu_title = "BET"
+        paid = price(PURCHASES[self.pre_buy], chips) if self.pre_buy else 0
+        labels = {Action.BET_MIN: "Min", Action.BET_10: "10%", Action.BET_25: "25%", Action.BET_50: "50%",
+                  Action.BET_ALL_IN: "All in"}
+        return [ChipChoice(self.res, a, names[a], labels[a], bet_amount(a, chips, paid), (x, y0 + i * step), a in legal)
+                for i, a in enumerate(order)]
 
     def refresh_buttons(self) -> None:
         t = self.table
@@ -635,14 +678,33 @@ class GameScene(Scene):
             txt.set_alpha(a)
             surf.blit(txt, txt.get_rect(center=(f["pos"][0], f["pos"][1] - 40 * f["t"])))
         self.draw_controls(surf)
-        info = res.text("sans", 15, f"ROUND {self.round_no}   SEED {self.seed}", (214, 200, 150))
+        info = res.text("sans", 15, f"ROUND {self.round_no}{f' / {self.limit}' if self.limit else ''}   SEED {self.seed}", (214, 200, 150))
         surf.blit(info, (66, 56))
         if self.paused:
             p = res.text("serif", 56, "PAUSED", GOLD, shadow=True)
             surf.blit(p, p.get_rect(center=(640, 252)))
         if self.hint:
-            h = res.text("sans", 18, self.hint, (235, 225, 190), shadow=True)
-            surf.blit(h, h.get_rect(center=(640, 298)))
+            self.draw_hint(surf)
+
+    def draw_hint(self, surf) -> None:
+        """Texto de ayuda de la opción bajo el cursor. Con el menú lateral va justo debajo del panel."""
+        font = self.res.font("sans", 16)
+        if self.menu_rect is not None and self.buttons and not isinstance(self.buttons[0], ImageButton):
+            width, x, y = self.menu_rect.width - 16, self.menu_rect.centerx, self.menu_rect.bottom + 8
+        else:
+            width, x, y = 700, 640, 290
+        lines, cur = [], ""
+        for word in self.hint.split():
+            trial = f"{cur} {word}".strip()
+            if font.size(trial)[0] <= width:
+                cur = trial
+            else:
+                lines.append(cur)
+                cur = word
+        lines.append(cur)
+        for i, line in enumerate(lines):
+            h = self.res.text("sans", 16, line, (235, 225, 190), shadow=True)
+            surf.blit(h, h.get_rect(midtop=(x, y + i * 20)))
 
     def draw_dealer(self, surf) -> None:
         res = self.res
@@ -679,7 +741,7 @@ class GameScene(Scene):
         # avatar del agente
         info = AGENT_INFO[s.kind]
         if info[1]:
-            ax = 100 if (len(self.seats) == 2 and s.index == 0) else 1060 if len(self.seats) == 2 else 290
+            ax = 100 if (len(self.seats) == 2 and s.index == 0) else 1060 if len(self.seats) == 2 else 990 if self.human else 290
             av = res.image(info[1], (96, 96))
             surf.blit(av, av.get_rect(center=(ax, 440)))
             nm = res.text("sans", 14, info[0], GOLD, shadow=True)
@@ -760,9 +822,26 @@ class GameScene(Scene):
         pygame.draw.rect(veil, (0, 20, 10, 150), veil.get_rect(), border_radius=18)
         surf.blit(veil, rect)
 
+    def draw_menu_panel(self, surf) -> None:
+        """Panel lateral translúcido detrás de la lista de compra o apuesta."""
+        rows = [b for b in self.buttons if not isinstance(b, ImageButton)]
+        top, bottom = rows[0].rect.top - 40, rows[-1].rect.bottom + 12
+        rect = pygame.Rect(0, 0, 276, bottom - top)
+        rect.midtop = (rows[0].rect.centerx, top)
+        veil = pygame.Surface(rect.size, pygame.SRCALPHA)
+        pygame.draw.rect(veil, (0, 20, 10, 150), veil.get_rect(), border_radius=18)
+        pygame.draw.rect(veil, (*GOLD, 150), veil.get_rect(), width=2, border_radius=18)
+        surf.blit(veil, rect)
+        self.menu_rect = rect
+        title = self.res.text("sans", 14, self.menu_title, GOLD, shadow=True)
+        surf.blit(title, title.get_rect(center=(rect.centerx, rect.top + 20)))
+
     def draw_controls(self, surf) -> None:
         if self.human:
-            if self.buttons:
+            self.menu_rect = None
+            if self.buttons and not isinstance(self.buttons[0], ImageButton):
+                self.draw_menu_panel(surf)
+            elif self.buttons and all(isinstance(b, ImageButton) for b in self.buttons):
                 self.backdrop(surf, self.buttons[0].rect.unionall([b.rect for b in self.buttons]).inflate(32, 14))
             self.menu_btn.draw(surf)
             self.hint = ""
@@ -772,12 +851,10 @@ class GameScene(Scene):
                     self.hint = self.tooltip(b)
         else:
             self.menu_btn.draw(surf)
-            if not self.compact:
-                self.backdrop(surf, pygame.Rect(484, 306, 420, 72))
             for b in self.spec:
                 b.draw(surf)
-            sp = self.res.text("mono", 16 if self.compact else 20, f"x{self.SPEEDS[self.speed_i]:g}", GOLD, shadow=True)
-            surf.blit(sp, sp.get_rect(center=(1214, 632) if self.compact else (850, 342)))
+            sp = self.res.text("mono", 16, f"x{self.SPEEDS[self.speed_i]:g}", GOLD, shadow=True)
+            surf.blit(sp, sp.get_rect(midright=(986, 632)))
 
     def tooltip(self, b: ImageButton) -> str:
         t = self.table

@@ -26,7 +26,7 @@ from time import perf_counter
 from agents.basic import BasicAgent
 from agents.mc_control import MCControlAgent
 from agents.planner import PlannerAgent
-from blackjack.rules import Action, INITIAL_CHIPS, PowerUp
+from blackjack.rules import Action, INITIAL_CHIPS, MIN_BET, PowerUp
 from blackjack.shoe import InfiniteShoe, Shoe
 from blackjack.table import Table
 from experiments.train import VARIANTS, train_all
@@ -108,7 +108,7 @@ def _summarize_seat_history(table: Table, seat: int) -> dict:
 
         # Clasificar nivel aproximado según razón apuesta / saldo disponible
         avail = max(1, r.before - r.price)
-        if r.bet == 10:
+        if r.bet == MIN_BET:
             bet_counts[Action.BET_MIN.value] += 1
         elif r.bet >= avail:
             bet_counts[Action.BET_ALL_IN.value] += 1
@@ -341,6 +341,7 @@ def run_full_evaluation(
     model_dir: str | Path = "experiments/artifacts/models",
     out_file: str | Path = "experiments/artifacts/evaluation_results.json",
     generate_report: bool = True,
+    report_dir: str | Path = "experiments/artifacts/report",
 ) -> dict:
     """Ejecuta las fases 7.1 a 7.6 completas y guarda el archivo JSON de resultados."""
     out_path = Path(out_file)
@@ -385,7 +386,7 @@ def run_full_evaluation(
     if generate_report:
         from experiments.analyze import analyze_results
 
-        analyze_results(results_path=out_path, model_dir=model_dir)
+        analyze_results(results_path=out_path, model_dir=model_dir, out_dir=report_dir)
     return payload
 
 

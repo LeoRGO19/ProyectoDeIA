@@ -18,6 +18,8 @@ class Settings:
     deck: str = "mazo3"          # Victorian si no se elige otro
     dealer: str = "linus"        # Linus si no se elige otro
     seed: int | None = None
+    rounds: int | None = None    # límite de manos; None = hasta que alguien se arruine
+    rounds_preset: bool = False  # el límite vino de la línea de comandos: no se pregunta
 
 
 class Scene:

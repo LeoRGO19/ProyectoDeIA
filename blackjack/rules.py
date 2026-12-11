@@ -4,7 +4,7 @@ import math
 from enum import Enum
 
 INITIAL_CHIPS = 1000
-MIN_BET = 10
+MIN_BET = 100
 COOLDOWN_HANDS = 5  # manos que hay que jugar antes de volver a comprar
 
 

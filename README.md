@@ -1,64 +1,96 @@
 # ProyectoDeIA
 
-Comparativa en Blackjack: **Monte Carlo Control** frente a un **planificador de valor esperado**.
+Blackjack con dos agentes que compiten contra el crupier: **Monte Carlo Control** (aprende jugando) y un **planificador** (calcula probabilidades). Se puede jugar tú, ver a un agente, o ver a los dos en la misma mesa. Incluye power-ups que se compran con fichas: X-Ray, Swap y Shield.
 
-> Estado: fase 0, [bloque A (juego, fichas y power-ups)](docs/BloqueA/README.md) y [bloque B (agentes, entrenamiento y evaluación)](docs/BloqueB/README.md) completos.
-
-## Estructura
-
-| Ruta | Contenido |
-|---|---|
-| `blackjack/` | Simulador |
-| ├ `rules.py` | Constantes, acciones, precios y apuestas |
-| ├ `events.py` | Registro de eventos de la ronda |
-| ├ `cards.py` | Valores y evaluación de manos |
-| ├ `shoe.py` | Zapato de 6 mazos y baraja con reemplazo |
-| ├ `table.py` | Rondas, turnos, pagos y capital |
-| ├ `powerups.py` | Rayos X, Reemplazo y Escudo |
-| ├ `observation.py` | Información visible para los agentes |
-| └ `gym_env.py` | Adaptador a Gymnasium |
-| `agents/` | Agentes |
-| ├ `base.py` | Interfaz común |
-| ├ `random_agent.py` | Agente aleatorio para pruebas |
-| ├ `basic.py` | Estrategia básica de referencia |
-| ├ `mc_control.py` | Monte Carlo Control |
-| └ `planner.py` | Planificador MAX/CHANCE |
-| `ui/` | Interfaz en pygame (menús, mesa, animaciones, modo espectador) |
-| `play.py` | Punto de entrada de la interfaz |
-| `assets/` | Cartas, mesa, fichas, botones, pantallas, sonidos y fuentes |
-| `experiments/` | `train.py`, `evaluate.py`, `analyze.py` y `configs/` |
-| `tests/` | Pruebas |
+Documentación por carpeta (reglas, agentes, experimentos e interfaz): [`docs/`](docs/README.md).
 
 ## Instalación
 
+Necesitas Python 3.10 o superior.
+
 ```bash
 python -m venv .venv
-source .venv/bin/activate
+source .venv/bin/activate        # en Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
-## Jugar
+## Jugar (interfaz gráfica)
 
 ```bash
-python play.py            # intro, modo, baraja y crupier
-python play.py --skip     # sin intro
-python play.py --seed 7   # repite la misma partida
+python play.py
 ```
 
-Modos: tú contra el crupier, Monte Carlo, planificador, o los dos agentes en la misma mesa. En la mesa, `H` pide carta,
-`S` se planta, `Espacio` pausa el modo espectador, `M` silencia la música, `F11` alterna pantalla completa y `Esc` vuelve al menú.
-Las partidas con agentes usan el modelo `experiments/artifacts/models/all/mc_all_final.json`.
+Pasa por la intro, el modo de juego, la baraja, el crupier y el límite de manos, y llega a la mesa.
 
-## Orden de desarrollo
+| Opción | Efecto |
+|---|---|
+| `--skip` | Salta la intro |
+| `--seed 7` | Fija el orden de las cartas; la misma semilla repite la misma partida |
+| `--rounds 200` | Límite de manos, sin preguntarlo en pantalla |
 
-1. Cartas y zapato, con pruebas.
-2. Mesa base e interfaz de agentes.
-3. Estrategia básica, Monte Carlo y planificador.
-4. Power-ups.
-5. Experimentos y análisis.
+**Controles:** el ratón funciona en todas las pantallas. En la mesa, `H` pide carta y `S` se planta. `Espacio` pausa el modo espectador, `M` silencia la música, `F11` pasa a pantalla completa, `Esc` vuelve atrás. En la intro, `Enter` la salta.
 
-## Créditos y licencia
+Las partidas con agentes usan el modelo `experiments/artifacts/models/all/mc_all_final.json`. Al terminar, la pantalla final muestra las estadísticas de cada jugador: resultados, apuestas y power-ups.
 
-El entorno parte del Blackjack de [Gymnasium](https://github.com/Farama-Foundation/Gymnasium) (Farama Foundation), versión 1.4.0.
+## Entrenar y evaluar los agentes
 
-- [Documentación de Blackjack-v1](https://gymnasium.farama.org/environments/toy_text/blackjack/)
+Todo se ejecuta desde la carpeta del proyecto.
+
+```bash
+python -m experiments.train                # entrena Monte Carlo (5 variantes, 300.000 manos cada una)
+python -m experiments.train --hands 50000 --variants all     # prueba rápida de una sola variante
+python -m experiments.evaluate             # evalúa: 30 réplicas de 10.000 rondas
+python -m experiments.analyze              # genera tablas y gráficos del informe
+```
+
+- Los modelos y el registro de cada entrenamiento (`training_log_<variante>.json`) quedan en `experiments/artifacts/models/<variante>/`.
+- Los resultados de la evaluación quedan en `experiments/artifacts/evaluation_results.json`.
+- El informe (tablas y figuras) queda en `experiments/artifacts/report/`.
+
+El planificador no se entrena: calcula sus decisiones al momento.
+
+## Pruebas
+
+```bash
+python -m pytest tests -q
+```
+
+## Cambiar las reglas
+
+Las constantes están en `blackjack/rules.py`: fichas iniciales (`INITIAL_CHIPS`) y apuesta mínima (`MIN_BET`). Si las cambias, hay que **reentrenar** Monte Carlo y repetir la evaluación, y puede que algunas pruebas tengan que actualizar sus importes. El planificador se adapta solo.
+
+## Estructura de carpetas
+
+```
+ProyectoDeIA/
+├── play.py
+├── requirements.txt
+├── blackjack/               El juego, sin interfaz
+│   ├── rules.py             Constantes, acciones, precios y apuestas
+│   ├── table.py             Rondas, turnos, pagos y registro de eventos
+│   ├── cards.py             Valor de las manos
+│   ├── shoe.py              Zapato de 6 mazos
+│   ├── powerups.py          X-Ray, Swap y Shield
+│   ├── observation.py       Lo que ve cada agente
+│   ├── events.py            Registro de lo que pasa en la ronda
+│   └── gym_env.py           Adaptador a Gymnasium
+├── agents/                  Los jugadores
+│   ├── mc_control.py        Monte Carlo Control
+│   ├── planner.py           Planificador
+│   ├── basic.py             Estrategia básica de referencia
+│   ├── random_agent.py      Agente aleatorio, para pruebas
+│   └── base.py              Interfaz común
+├── experiments/             Entrenamiento, evaluación y análisis
+│   ├── train.py  evaluate.py  analyze.py
+│   └── artifacts/           Modelos, resultados e informe generados
+├── ui/
+├── assets/
+├── tests/
+└── docs/                    Un documento por carpeta de código
+```
+
+## Créditos
+
+- El entorno parte del Blackjack de [Gymnasium](https://github.com/Farama-Foundation/Gymnasium) (Farama Foundation, licencia MIT), versión 1.4.0.
+- Sonidos y música: ver `assets/sounds/CREDITS.txt`. Fotos de los crupieres: ver `assets/dealers/CREDITS.txt`. Fuentes: licencias en `assets/fonts/licenses/`.
+- Las imágenes de personajes de videojuegos (avatares y parte del arte de las barajas) son solo para uso académico, no para redistribuir.

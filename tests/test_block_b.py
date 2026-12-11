@@ -210,6 +210,7 @@ def test_end_to_end_pipeline_train_evaluate_and_analyze(tmp_path: Path):
         model_dir=model_dir,
         out_file=results_file,
         generate_report=True,
+        report_dir=report_dir,
     )
     assert results_file.exists()
     assert "control_replacement" in eval_data

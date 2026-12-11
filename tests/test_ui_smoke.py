@@ -115,3 +115,60 @@ def test_swap_discards_the_card_and_deals_a_new_one(app):
         assert not scene.leaving
         return
     pytest.skip("ninguna semilla dejó usar el swap")
+
+
+def test_round_limit_ends_the_game_with_stats(app):
+    from ui.menus import EndScene
+    app.settings.mode, app.settings.seed, app.settings.rounds = "both", 3, 10
+    scene = GameScene(app)
+    scene.speed_i = 4
+    app.scene, app.pending, app.fading_out = scene, None, False
+    for _ in range(3000):
+        scene.update(1 / 30)
+        if app.pending is not None:
+            break
+    app.settings.rounds = None
+    assert isinstance(app.pending, EndScene)
+    assert scene.table.round == 10
+    assert app.pending.limit_hit and len(app.pending.players) == 2
+    for p in app.pending.players:                          # las estadísticas cuadran con las manos jugadas
+        assert p["played"] == 10 == p["won"] + p["lost"] + p["push"]
+        assert sum(p["bets"].values()) == 10
+        assert p["bought"] == sum(p["pu"].values())
+    app.pending.update(1)
+    app.pending.draw(app.screen)
+    app.pending, app.fading_out = None, False
+
+
+def test_limit_screen_draws(app):
+    from ui.menus import LimitScene
+    run(app, LimitScene(app), 0.5)
+
+
+def test_limit_is_typed_with_the_keyboard(app):
+    from ui.menus import LimitScene
+    from ui.game import GameScene
+    app.settings.rounds = None
+    scene = LimitScene(app)
+    app.scene, app.pending, app.fading_out = scene, None, False
+
+    def key(k, ch=""):
+        scene.handle(pygame.event.Event(pygame.KEYDOWN, key=k, unicode=ch, mod=0))
+
+    for ch in "1a2x0":
+        key(ord(ch), ch)
+    assert scene.text == "120"                 # solo dígitos
+    key(pygame.K_BACKSPACE)
+    assert scene.text == "12"
+    key(pygame.K_RETURN)
+    assert app.settings.rounds == 12 and isinstance(app.pending, GameScene)
+    # vacío = sin límite; 0 se rechaza
+    app.pending, app.fading_out = None, False
+    scene = LimitScene(app)
+    key(ord("0"), "0")
+    key(pygame.K_RETURN)
+    assert app.pending is None
+    scene.text = ""
+    key(pygame.K_RETURN)
+    assert app.settings.rounds is None and isinstance(app.pending, GameScene)
+    app.pending, app.fading_out = None, False

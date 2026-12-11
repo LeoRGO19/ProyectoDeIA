@@ -7,7 +7,7 @@ import pytest
 from agents.random_agent import RandomAgent
 from blackjack.events import Event, load_log
 from blackjack.observation import Observation
-from blackjack.rules import Action, Phase, PowerUp, bet_amount, log_reward, price
+from blackjack.rules import Action, MIN_BET, Phase, PowerUp, bet_amount, log_reward, price
 
 
 def test_prices():
@@ -16,12 +16,12 @@ def test_prices():
 
 
 def test_bets():
-    assert bet_amount(Action.BET_MIN, 1000) == 10
+    assert bet_amount(Action.BET_MIN, 1000) == MIN_BET == 100
     assert bet_amount(Action.BET_25, 1000) == 250
     assert bet_amount(Action.BET_ALL_IN, 1000, paid=80) == 920
-    assert bet_amount(Action.BET_10, 50) == 10
+    assert bet_amount(Action.BET_10, 500) == MIN_BET          # el 10 % (50) queda por debajo del mínimo
     with pytest.raises(ValueError):
-        bet_amount(Action.BET_MIN, 10, paid=1)
+        bet_amount(Action.BET_MIN, MIN_BET, paid=1)
 
 
 def test_reward_is_finite_after_losing_all_in():
