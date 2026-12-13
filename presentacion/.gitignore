@@ -1,0 +1,12 @@
+# Archivos auxiliares de LaTeX (se conserva presentacion.pdf)
+*.aux
+*.log
+*.nav
+*.out
+*.snm
+*.toc
+*.vrb
+*.fls
+*.fdb_latexmk
+*.xdv
+*.synctex.gz

@@ -299,7 +299,7 @@ def evaluate_shared_table(
                 }
             )
 
-            # 2) Modo supervivencia (duelo hasta que alguno caiga por debajo de 10 fichas o alcance rounds)
+            # 2) Modo supervivencia (duelo hasta que alguno caiga por debajo de MIN_BET fichas o alcance rounds)
             table_surv = Table(
                 players=2,
                 seed=seed,

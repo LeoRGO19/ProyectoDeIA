@@ -8,7 +8,7 @@ import pygame
 from ui.resources import H, W, Resources, set_view
 
 DECKS = [("mazo1", "LANGUAGES"), ("mazo2", "VIDEO GAMES"), ("mazo3", "VICTORIAN"), ("mazo4", "LINUX")]
-DEALERS = [("linus", "LINUS"), ("julio", "JULIO"), ("pepe", "PEPE")]
+DEALERS = [("linus", "LINUS"), ("julio", "PROFE JULIO"), ("pepe", "PROFE PEPE")]
 MODES = ("you", "monte_carlo", "planner", "both")
 
 

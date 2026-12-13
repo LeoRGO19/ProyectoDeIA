@@ -1,0 +1,438 @@
+{
+  "variant": "base",
+  "agent": "planner",
+  "powers": [],
+  "hands": 300000,
+  "seed": 2026,
+  "elapsed_seconds": 14.04932547700082,
+  "hands_per_second": 21353.33831443433,
+  "mean_decision_ms": 0.005021019582145869,
+  "cache": {
+    "play_hits": 733077,
+    "play_misses": 59194,
+    "play_currsize": 59194,
+    "dealer_currsize": 3564
+  },
+  "learning_curve": [
+    {
+      "hands": 5000,
+      "mean_log_reward": -0.02418767952800326,
+      "mean_delta": -3.594,
+      "mean_decision_ms": 0.008527906181265157,
+      "cache_entries": 12113
+    },
+    {
+      "hands": 10000,
+      "mean_log_reward": -0.04013631560688414,
+      "mean_delta": -5.86,
+      "mean_decision_ms": 0.006102155283789999,
+      "cache_entries": 16373
+    },
+    {
+      "hands": 15000,
+      "mean_log_reward": -0.04272028342954271,
+      "mean_delta": -6.1,
+      "mean_decision_ms": 0.006176122078451676,
+      "cache_entries": 20394
+    },
+    {
+      "hands": 20000,
+      "mean_log_reward": -0.04389110762666214,
+      "mean_delta": -5.46,
+      "mean_decision_ms": 0.00563485460021549,
+      "cache_entries": 23425
+    },
+    {
+      "hands": 25000,
+      "mean_log_reward": -0.047992573635366076,
+      "mean_delta": -8.048,
+      "mean_decision_ms": 0.00513047105025175,
+      "cache_entries": 24879
+    },
+    {
+      "hands": 30000,
+      "mean_log_reward": -0.037163249070391556,
+      "mean_delta": -5.28,
+      "mean_decision_ms": 0.005477321323710672,
+      "cache_entries": 26688
+    },
+    {
+      "hands": 35000,
+      "mean_log_reward": -0.02804426037891451,
+      "mean_delta": -4.044,
+      "mean_decision_ms": 0.005343163558354942,
+      "cache_entries": 28185
+    },
+    {
+      "hands": 40000,
+      "mean_log_reward": -0.02300583423822906,
+      "mean_delta": -3.634,
+      "mean_decision_ms": 0.005434426614709375,
+      "cache_entries": 29953
+    },
+    {
+      "hands": 45000,
+      "mean_log_reward": -0.02478682598271406,
+      "mean_delta": -3.856,
+      "mean_decision_ms": 0.0051412805264350134,
+      "cache_entries": 31284
+    },
+    {
+      "hands": 50000,
+      "mean_log_reward": -0.031673509158564636,
+      "mean_delta": -4.56,
+      "mean_decision_ms": 0.004977663266068296,
+      "cache_entries": 32368
+    },
+    {
+      "hands": 55000,
+      "mean_log_reward": -0.0524049393944151,
+      "mean_delta": -7.54,
+      "mean_decision_ms": 0.005081653637042202,
+      "cache_entries": 33445
+    },
+    {
+      "hands": 60000,
+      "mean_log_reward": -0.009670857390574997,
+      "mean_delta": -1.4,
+      "mean_decision_ms": 0.004915606438287846,
+      "cache_entries": 34485
+    },
+    {
+      "hands": 65000,
+      "mean_log_reward": -0.029794976772810604,
+      "mean_delta": -4.396,
+      "mean_decision_ms": 0.004843865098597129,
+      "cache_entries": 35404
+    },
+    {
+      "hands": 70000,
+      "mean_log_reward": -0.028886850439840503,
+      "mean_delta": -4.06,
+      "mean_decision_ms": 0.004863745523555313,
+      "cache_entries": 36481
+    },
+    {
+      "hands": 75000,
+      "mean_log_reward": -0.033282947070998735,
+      "mean_delta": -4.94,
+      "mean_decision_ms": 0.004758060372310365,
+      "cache_entries": 37406
+    },
+    {
+      "hands": 80000,
+      "mean_log_reward": -0.02801044511290573,
+      "mean_delta": -4.044,
+      "mean_decision_ms": 0.004745001903069829,
+      "cache_entries": 38414
+    },
+    {
+      "hands": 85000,
+      "mean_log_reward": -0.011005130690758575,
+      "mean_delta": -1.52,
+      "mean_decision_ms": 0.0047501850615116,
+      "cache_entries": 39169
+    },
+    {
+      "hands": 90000,
+      "mean_log_reward": -0.03724611306770293,
+      "mean_delta": -5.8834,
+      "mean_decision_ms": 0.005103323283485331,
+      "cache_entries": 40212
+    },
+    {
+      "hands": 95000,
+      "mean_log_reward": -0.05371103160398324,
+      "mean_delta": -7.72,
+      "mean_decision_ms": 0.005102005762237496,
+      "cache_entries": 40953
+    },
+    {
+      "hands": 100000,
+      "mean_log_reward": -0.04273768570494064,
+      "mean_delta": -6.12,
+      "mean_decision_ms": 0.005150628190162182,
+      "cache_entries": 41885
+    },
+    {
+      "hands": 105000,
+      "mean_log_reward": -0.030986126065711782,
+      "mean_delta": -4.434,
+      "mean_decision_ms": 0.005242261772097087,
+      "cache_entries": 42511
+    },
+    {
+      "hands": 110000,
+      "mean_log_reward": -0.0460414432010034,
+      "mean_delta": -6.94,
+      "mean_decision_ms": 0.005011095684465677,
+      "cache_entries": 43207
+    },
+    {
+      "hands": 115000,
+      "mean_log_reward": -0.041124644091406,
+      "mean_delta": -5.84,
+      "mean_decision_ms": 0.005204351075799093,
+      "cache_entries": 43859
+    },
+    {
+      "hands": 120000,
+      "mean_log_reward": -0.024340107538412644,
+      "mean_delta": -3.656,
+      "mean_decision_ms": 0.0047447676666225085,
+      "cache_entries": 44598
+    },
+    {
+      "hands": 125000,
+      "mean_log_reward": -0.019341714781149984,
+      "mean_delta": -2.8,
+      "mean_decision_ms": 0.005042370453524064,
+      "cache_entries": 45503
+    },
+    {
+      "hands": 130000,
+      "mean_log_reward": -0.02687944665080837,
+      "mean_delta": -4.028,
+      "mean_decision_ms": 0.0049083069699887615,
+      "cache_entries": 46345
+    },
+    {
+      "hands": 135000,
+      "mean_log_reward": -0.05038162324081572,
+      "mean_delta": -6.8388,
+      "mean_decision_ms": 0.005491641309670435,
+      "cache_entries": 47018
+    },
+    {
+      "hands": 140000,
+      "mean_log_reward": -0.02781733275672954,
+      "mean_delta": -4.4,
+      "mean_decision_ms": 0.004938940054647066,
+      "cache_entries": 47971
+    },
+    {
+      "hands": 145000,
+      "mean_log_reward": -0.015694659277025787,
+      "mean_delta": -2.112,
+      "mean_decision_ms": 0.004987460511206125,
+      "cache_entries": 48461
+    },
+    {
+      "hands": 150000,
+      "mean_log_reward": -0.037500528861105595,
+      "mean_delta": -5.74,
+      "mean_decision_ms": 0.005226272582655123,
+      "cache_entries": 49250
+    },
+    {
+      "hands": 155000,
+      "mean_log_reward": -0.038186448232342365,
+      "mean_delta": -5.714,
+      "mean_decision_ms": 0.005283909319069093,
+      "cache_entries": 49851
+    },
+    {
+      "hands": 160000,
+      "mean_log_reward": -0.03718995534891646,
+      "mean_delta": -5.34,
+      "mean_decision_ms": 0.005286141973932592,
+      "cache_entries": 50184
+    },
+    {
+      "hands": 165000,
+      "mean_log_reward": -0.035015349579761657,
+      "mean_delta": -4.9924,
+      "mean_decision_ms": 0.005141773307986023,
+      "cache_entries": 50709
+    },
+    {
+      "hands": 170000,
+      "mean_log_reward": -0.02621696627423257,
+      "mean_delta": -3.74,
+      "mean_decision_ms": 0.005139962842484035,
+      "cache_entries": 51262
+    },
+    {
+      "hands": 175000,
+      "mean_log_reward": -0.021416733273779753,
+      "mean_delta": -3.3496,
+      "mean_decision_ms": 0.004690428045801241,
+      "cache_entries": 51639
+    },
+    {
+      "hands": 180000,
+      "mean_log_reward": -0.03857150640471289,
+      "mean_delta": -5.42,
+      "mean_decision_ms": 0.004656052925011186,
+      "cache_entries": 51996
+    },
+    {
+      "hands": 185000,
+      "mean_log_reward": -0.04547991581346865,
+      "mean_delta": -6.9746,
+      "mean_decision_ms": 0.004715373719649543,
+      "cache_entries": 52593
+    },
+    {
+      "hands": 190000,
+      "mean_log_reward": -0.033581278046354274,
+      "mean_delta": -4.9024,
+      "mean_decision_ms": 0.00481009058203099,
+      "cache_entries": 53097
+    },
+    {
+      "hands": 195000,
+      "mean_log_reward": -0.031958932429692666,
+      "mean_delta": -4.78,
+      "mean_decision_ms": 0.005021330611157302,
+      "cache_entries": 53512
+    },
+    {
+      "hands": 200000,
+      "mean_log_reward": -0.034417549234196626,
+      "mean_delta": -4.9,
+      "mean_decision_ms": 0.004659593367811457,
+      "cache_entries": 54024
+    },
+    {
+      "hands": 205000,
+      "mean_log_reward": -0.020763399976038845,
+      "mean_delta": -3.04,
+      "mean_decision_ms": 0.0047236025625906446,
+      "cache_entries": 54477
+    },
+    {
+      "hands": 210000,
+      "mean_log_reward": -0.05099019131112382,
+      "mean_delta": -7.24,
+      "mean_decision_ms": 0.004883949302372748,
+      "cache_entries": 55320
+    },
+    {
+      "hands": 215000,
+      "mean_log_reward": -0.043381006840207376,
+      "mean_delta": -6.3874,
+      "mean_decision_ms": 0.004652582364045161,
+      "cache_entries": 55723
+    },
+    {
+      "hands": 220000,
+      "mean_log_reward": -0.02898006838582542,
+      "mean_delta": -4.14,
+      "mean_decision_ms": 0.004641674092486288,
+      "cache_entries": 56107
+    },
+    {
+      "hands": 225000,
+      "mean_log_reward": -0.028609591567616523,
+      "mean_delta": -4.494,
+      "mean_decision_ms": 0.004701213041219759,
+      "cache_entries": 56637
+    },
+    {
+      "hands": 230000,
+      "mean_log_reward": -0.0332018540493771,
+      "mean_delta": -4.82,
+      "mean_decision_ms": 0.0046807862953497864,
+      "cache_entries": 56887
+    },
+    {
+      "hands": 235000,
+      "mean_log_reward": -0.017610846175237293,
+      "mean_delta": -2.2212,
+      "mean_decision_ms": 0.004791205689311746,
+      "cache_entries": 57617
+    },
+    {
+      "hands": 240000,
+      "mean_log_reward": -0.030926949080392837,
+      "mean_delta": -4.7,
+      "mean_decision_ms": 0.0046440332467309,
+      "cache_entries": 57901
+    },
+    {
+      "hands": 245000,
+      "mean_log_reward": -0.03436032857685298,
+      "mean_delta": -4.5102,
+      "mean_decision_ms": 0.004711104652547721,
+      "cache_entries": 58588
+    },
+    {
+      "hands": 250000,
+      "mean_log_reward": -0.03611090019312811,
+      "mean_delta": -5.949,
+      "mean_decision_ms": 0.004769608188549522,
+      "cache_entries": 59058
+    },
+    {
+      "hands": 255000,
+      "mean_log_reward": -0.02897444809980325,
+      "mean_delta": -3.3624,
+      "mean_decision_ms": 0.004748902592720649,
+      "cache_entries": 59716
+    },
+    {
+      "hands": 260000,
+      "mean_log_reward": -0.015538011232208394,
+      "mean_delta": -3.1,
+      "mean_decision_ms": 0.00471735520440171,
+      "cache_entries": 60357
+    },
+    {
+      "hands": 265000,
+      "mean_log_reward": -0.017698497161423528,
+      "mean_delta": -2.06,
+      "mean_decision_ms": 0.004707085534681655,
+      "cache_entries": 60767
+    },
+    {
+      "hands": 270000,
+      "mean_log_reward": -0.02499095613215374,
+      "mean_delta": -3.94,
+      "mean_decision_ms": 0.0047018635348486625,
+      "cache_entries": 61073
+    },
+    {
+      "hands": 275000,
+      "mean_log_reward": -0.0345290183620768,
+      "mean_delta": -4.98,
+      "mean_decision_ms": 0.004675019706462334,
+      "cache_entries": 61527
+    },
+    {
+      "hands": 280000,
+      "mean_log_reward": -0.04446018637918475,
+      "mean_delta": -6.7,
+      "mean_decision_ms": 0.004581251293378052,
+      "cache_entries": 61766
+    },
+    {
+      "hands": 285000,
+      "mean_log_reward": -0.015657578632359514,
+      "mean_delta": -2.212,
+      "mean_decision_ms": 0.004605232386136905,
+      "cache_entries": 61893
+    },
+    {
+      "hands": 290000,
+      "mean_log_reward": -0.026213005748773333,
+      "mean_delta": -3.74,
+      "mean_decision_ms": 0.004634277912207589,
+      "cache_entries": 62196
+    },
+    {
+      "hands": 295000,
+      "mean_log_reward": -0.02428617482502282,
+      "mean_delta": -3.734,
+      "mean_decision_ms": 0.0046309607895630095,
+      "cache_entries": 62483
+    },
+    {
+      "hands": 300000,
+      "mean_log_reward": -0.038702491598260835,
+      "mean_delta": -5.62,
+      "mean_decision_ms": 0.004599865095606885,
+      "cache_entries": 62758
+    }
+  ]
+}

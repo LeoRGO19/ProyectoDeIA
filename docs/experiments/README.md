@@ -36,11 +36,13 @@ Cada variante es un conjunto de power-ups disponibles en la mesa. Se define en `
 
 Entrena un `MCControlAgent` por variante jugando contra el crupier en una mesa de un asiento (`mode="fixed"`, tantas rondas como manos de entrenamiento).
 
-**Opciones:** `--hands` (por defecto 300.000), `--seed` (2026), `--variants` (por defecto las cinco) y `--out-dir`.
+**Opciones:** `--hands` (por defecto 300.000), `--seed` (2026), `--variants` (por defecto las cinco), `--out-dir` y `--planner-reference` (solo genera la curva del planificador, sin entrenar Monte Carlo).
 
 **Funciones**
 - `train_variant(variant, hands, seed, replacement, checkpoints, out_dir)`: entrena una variante y devuelve su resumen.
 - `train_all(hands, seed, variants, out_dir)`: entrena varias. Cada variante usa la semilla `seed + 100 · posición`.
+- `planner_reference_variant(variant, hands, seed, window, out_dir)`: el planificador juega las mismas manos de entrenamiento, con la misma semilla, y registra cada 5.000 manos el log-reward medio, las fichas medias, el tiempo medio por decisión y el tamaño de la caché. No aprende: sirve de referencia para la curva de Monte Carlo. Las cartas coinciden mientras las decisiones coinciden; después cada agente sigue su propia partida.
+- `planner_reference_all(...)`: lo mismo para varias variantes, con las semillas de `train_all`. Se ejecuta siempre al final de `python -m experiments.train`.
 
 **Bloques críticos**
 1. *Decaimiento de ε.* `decay = (0.01 / 0.35) ** (1 / hands)` hace que la exploración baje de 0,35 a 0,01 justo al terminar, sea cual sea el número de manos. Con pocas manos se explora más rápido.
@@ -51,6 +53,7 @@ Entrena un `MCControlAgent` por variante jugando contra el crupier en una mesa d
 - `mc_<variante>_<manos>.json`: checkpoints a 10k, 25k, 50k, 100k, 150k, 200k, 250k y 300k manos.
 - `mc_<variante>_final.json`: el modelo final. Es el que carga la interfaz (`all`) y la evaluación.
 - `training_log_<variante>.json`: manos, semilla, tiempo, estados finales, acuerdo con la básica y `learning_curve`.
+- `training_log_planner.json`: la curva de referencia del planificador para esa variante. El tamaño de la caché es acumulado, porque las cachés son globales al proceso.
 
 ## `evaluate.py`
 
@@ -88,6 +91,7 @@ Lee `evaluation_results.json` y los registros de entrenamiento y escribe el info
 - `tables.md`: todas las tablas.
 - `summary_metrics.json`: los mismos números en JSON.
 - `figures/learning_curves.png`: curvas de aprendizaje de Monte Carlo.
+- `figures/training_comparison.png`: log-reward durante el entrenamiento, Monte Carlo frente al planificador, por variante.
 - `figures/returns_by_variant.png`: retorno por variante y agente.
 - `figures/bet_distribution.png`: distribución de niveles de apuesta.
 - `figures/shared_table_duel.png`: duelo en mesa compartida.

@@ -18,7 +18,7 @@ from blackjack.cards import is_bust, is_natural, sum_hand
 from blackjack.powerups import PURCHASES, can_buy
 from blackjack.rules import INITIAL_CHIPS, MIN_BET, Action, Phase, PowerUp, bet_amount, price
 from blackjack.table import Table
-from ui.app import Scene
+from ui.app import DEALERS, Scene
 from ui.resources import GOLD, H, W
 from ui.widgets import ChipChoice, DrinkChoice, ImageButton, TextChoice
 
@@ -712,8 +712,8 @@ class GameScene(Scene):
         surf.blit(photo, photo.get_rect(center=(170, 160)))
         plate = res.image("ui/plate_dealer.png")
         surf.blit(plate, plate.get_rect(center=(170, 252)))
-        key = self.dealer_key.upper()
-        name = res.text("sans", 16, key, GOLD, shadow=True)
+        label = dict(DEALERS)[self.dealer_key]
+        name = res.text("sans", 16, label, GOLD, shadow=True)
         surf.blit(name, name.get_rect(center=(170, 296)))
 
     def draw_shoe(self, surf) -> None:

@@ -8,6 +8,7 @@ Una carpeta de documentación por cada carpeta de código. Cada documento explic
 | [agents/](agents/README.md) | `agents/`: Monte Carlo, planificador y agentes de referencia |
 | [experiments/](experiments/README.md) | `experiments/`: entrenamiento, evaluación y análisis |
 | [ui/](ui/README.md) | `play.py` y `ui/`: la interfaz en pygame |
+| [presentacion/](presentacion/README.md) | Plan de la presentación de resultados: diapositivas, fuentes de datos y fragmentos de código |
 
 ## Cómo se conectan las piezas
 

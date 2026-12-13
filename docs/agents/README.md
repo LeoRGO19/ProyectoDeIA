@@ -74,8 +74,8 @@ El número de estados posibles es enorme, así que `encode_state(obs)` reduce la
 ### Puntos a tener en cuenta
 
 - La tabla Q se aprende con el `MIN_BET` y el `INITIAL_CHIPS` del entrenamiento: el tramo de capital y los importes dependen de ellos. Si cambian, hay que reentrenar.
-- En la práctica no compra power-ups. En el análisis del modelo entrenado con `MIN_BET = 10`, comprar tenía un valor Q peor que no comprar en los estados bien visitados, y los pocos estados donde parecía convenir tenían menos de 12 muestras. Con otro `MIN_BET`, conviene repetir ese análisis.
-- En ese mismo modelo, el 82 % de las apuestas aprendidas eran el mínimo.
+- Compra poco y casi solo con el capital bajo. En el modelo `all` entrenado con `MIN_BET = 100`, Shield tiene mejor valor Q que no comprar en los estados de capital crítico (tramo 0) bien visitados; por ejemplo, en `("buy", 0, 0, 2)`, −0,12 con 1539 visitas frente a −0,40 con 2961. En la evaluación compra en el 1,5 % de las manos (casi todo Shield). Si cambia `MIN_BET`, hay que repetir este análisis.
+- En ese mismo modelo, 11 de los 20 estados de apuesta eligen el mínimo; en la evaluación apuesta más del mínimo en el 12 % de las manos.
 
 ## `planner.py`: planificador
 
@@ -102,6 +102,6 @@ No aprende. En cada decisión calcula el valor esperado exacto de cada acción c
 
 ### Puntos a tener en cuenta
 
-- En `_choose_buy`, la ventaja de X-Ray (+0,115) y Swap (+0,095) son constantes aproximadas, y Shield se calcula con la fórmula de pérdida. Con apuestas pequeñas el precio (5–8 % de las fichas) supera esa ventaja, por lo que el planificador casi nunca compra. Es una decisión coherente con sus números, pero esas constantes no salen del propio árbol.
+- En `_choose_buy`, la ventaja de X-Ray (+0,115) y Swap (+0,095) son constantes aproximadas, y Shield se calcula con la fórmula de pérdida. Con `MIN_BET = 100` nunca compra X-Ray ni Swap, porque su precio (8 y 5 % de las fichas) supera esa ventaja. Sí compra Shield en el 1,8 % de las manos, y eso reduce a la mitad su pérdida logarítmica (de −33 a −17 ×10⁻³ por mano en la variante `pu3`). Las constantes de X-Ray y Swap no salen del propio árbol.
 - Con `replacement=True` reproduce el 100 % de la estrategia básica S17 en los 170 estados de prueba.
 - Las cachés `lru_cache` son globales al proceso: no se vacían entre agentes ni entre partidas. `PlannerAgent.cache_info()` informa de su tamaño.

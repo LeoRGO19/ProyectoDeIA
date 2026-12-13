@@ -25,7 +25,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-from blackjack.rules import Action
+from blackjack.rules import MIN_BET, Action
 from experiments.train import VARIANTS
 
 
@@ -132,6 +132,31 @@ def _plot_learning_curves(model_dir: Path, figures_dir: Path) -> None:
     plt.close(fig)
 
 
+def _plot_training_comparison(model_dir: Path, figures_dir: Path) -> None:
+    """Log-reward por ventana de 5.000 manos: Monte Carlo aprendiendo frente al planificador."""
+    variants = [
+        v for v in VARIANTS
+        if (model_dir / v / f"training_log_{v}.json").exists()
+        and (model_dir / v / "training_log_planner.json").exists()
+    ]
+    if not variants:
+        return
+    fig, axes = plt.subplots(1, len(variants), figsize=(3.2 * len(variants), 3.6), sharey=True, squeeze=False)
+    for ax, variant in zip(axes[0], variants):
+        for name, label in ((f"training_log_{variant}.json", "Monte Carlo"), ("training_log_planner.json", "Planificador")):
+            with open(model_dir / variant / name, encoding="utf-8") as f:
+                curve = json.load(f).get("learning_curve", [])
+            ax.plot([pt["hands"] / 1000.0 for pt in curve], [pt["mean_log_reward"] * 1000.0 for pt in curve], label=label)
+        ax.set_title(variant.upper())
+        ax.set_xlabel("Manos (miles)")
+        ax.grid(True, alpha=0.3)
+    axes[0][0].set_ylabel("Log-reward medio (x10⁻³)")
+    axes[0][0].legend()
+    fig.tight_layout()
+    fig.savefig(figures_dir / "training_comparison.png", dpi=150)
+    plt.close(fig)
+
+
 def _plot_variant_returns(summary_sep: dict, figures_dir: Path) -> None:
     variants = list(summary_sep.keys())
     agents = ["mc", "planner", "basic"]
@@ -213,7 +238,7 @@ def _plot_bet_distributions(summary_sep: dict, figures_dir: Path) -> None:
         ax.bar(xs, vals, width=width, label=labels[ag])
 
     ax.set_xticks(x)
-    ax.set_xticklabels(["Mín ($10)", "10 %", "25 %", "50 %", "All-in"])
+    ax.set_xticklabels([f"Mín ({MIN_BET})", "10 %", "25 %", "50 %", "All-in"])
     ax.set_ylabel("Frecuencia (%)")
     ax.set_title(f"Distribución de apuestas por agente (variante {variant.upper()})")
     ax.grid(True, axis="y", alpha=0.3)
@@ -310,6 +335,7 @@ def analyze_results(
 
     # 4. Generar gráficos
     _plot_learning_curves(model_dir, figures_dir)
+    _plot_training_comparison(model_dir, figures_dir)
     _plot_variant_returns(separate_summary, figures_dir)
     _plot_bet_distributions(separate_summary, figures_dir)
     _plot_shared_duel(shared_summary, figures_dir)
@@ -390,7 +416,7 @@ def analyze_results(
             "",
             "## 5. Distribución de apuestas (% de manos, variante ALL)",
             "",
-            "| Agente | Mín ($10) | 10 % | 25 % | 50 % | All-in |",
+            f"| Agente | Mín ({MIN_BET}) | 10 % | 25 % | 50 % | All-in |",
             "|---|---:|---:|---:|---:|---:|",
         ]
     )

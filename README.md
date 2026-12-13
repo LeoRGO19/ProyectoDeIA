@@ -47,7 +47,11 @@ python -m experiments.analyze              # genera tablas y gráficos del infor
 - Los resultados de la evaluación quedan en `experiments/artifacts/evaluation_results.json`.
 - El informe (tablas y figuras) queda en `experiments/artifacts/report/`.
 
-El planificador no se entrena: calcula sus decisiones al momento.
+El planificador no se entrena: calcula sus decisiones al momento. `python -m experiments.train --planner-reference` lo hace jugar las mismas manos de entrenamiento, como curva de referencia.
+
+## Presentación
+
+La presentación de resultados está en `presentacion/` (LaTeX Beamer): `presentacion.tex` y `presentacion.pdf`. Ver [`docs/presentacion/`](docs/presentacion/README.md) para regenerar los datos y compilarla.
 
 ## Pruebas
 
@@ -83,6 +87,7 @@ ProyectoDeIA/
 ├── experiments/             Entrenamiento, evaluación y análisis
 │   ├── train.py  evaluate.py  analyze.py
 │   └── artifacts/           Modelos, resultados e informe generados
+├── presentacion/            Presentación de resultados (LaTeX Beamer)
 ├── ui/
 ├── assets/
 ├── tests/
