@@ -432,11 +432,11 @@
 \begin{frame}{Qué comparamos}
   \centering
   \begin{tikzpicture}[node distance=6mm]
-    \node[caja, text width=3.5cm, minimum height=2.6cm] (c) {\textbf{1. Control}\\[3pt]Zapato infinito, sin power-ups\\[3pt]Valida a los agentes en un juego conocido};
-    \node[caja=oro, text width=3.5cm, minimum height=2.6cm, right=of c] (s) {\textbf{2. Mesas separadas}\\[3pt]Cada agente en su propia mesa, en cada una de las 5 variantes\\[3pt]Mide cuánto pierde cada uno};
-    \node[caja=plcolor, text width=3.5cm, minimum height=2.6cm, right=of s] (d) {\textbf{3. Duelo}\\[3pt]\textcolor{mccolor}{Monte Carlo} y \textcolor{plcolor}{Planificador} en la misma mesa\\[3pt]Gana quien no se arruina primero};
+    \node[caja, text width=3.5cm, minimum height=2.9cm] (c) {\textbf{1. Control}\\[3pt]Zapato infinito, sin power-ups\\[3pt]\textit{¿Están bien implementados los agentes?}};
+    \node[caja=oro, text width=3.5cm, minimum height=2.9cm, right=of c] (s) {\textbf{2. Mesas separadas}\\[3pt]Cada agente en su propia mesa, en cada una de las 5 variantes\\[3pt]\textit{¿Cuál pierde menos?}};
+    \node[caja=plcolor, text width=3.5cm, minimum height=2.9cm, right=of s] (d) {\textbf{3. Duelo}\\[3pt]\textcolor{mccolor}{Monte Carlo} y \textcolor{plcolor}{Planificador} en la misma mesa\\[3pt]\textit{¿Cuál sobrevive más?}};
     \node[caja=fieltro, text width=11.8cm, below=7mm of s] (cfg) {%
-      \textbf{En las tres}: 30 réplicas de 10.000 rondas\\semillas desde 50.000, distintas de las de entrenamiento · Monte Carlo congelado, sin explorar};
+      \textbf{En las tres}: \dato{replicas} réplicas de 10.000 rondas\\semillas desde 50.000, distintas de las de entrenamiento · Monte Carlo congelado, sin explorar};
     \draw[flecha] (c.south) -- (c.south |- cfg.north);
     \draw[flecha] (s.south) -- (cfg.north);
     \draw[flecha] (d.south) -- (d.south |- cfg.north);
@@ -447,65 +447,69 @@
 % =============================================================== 7. Resultados
 \section{Resultados}
 
-\begin{frame}{Control: zapato infinito, sin power-ups}
+\begin{frame}{El planificador juega perfecto; Monte Carlo no}
   \begin{center}\small
+  \textbf{Control}: zapato infinito, sin power-ups\par\vspace{4pt}
   \begin{tabular}{@{}lrrr@{}}
     \toprule
     Agente & Retorno por ficha & Log-reward ($\times10^{-3}$) & Ruinas / 10k rondas \\
     \midrule
     \textcolor{mccolor}{\textbf{Monte Carlo}}  & \dato{ctrl-mc-roi}\,\% $\pm$ \dato{ctrl-mc-roi-ci} & \dato{ctrl-mc-lr} $\pm$ \dato{ctrl-mc-lr-ci} & \dato{ctrl-mc-ruinas} \\
-    \textcolor{plcolor}{\textbf{Planificador}} & \dato{ctrl-pl-roi}\,\% $\pm$ \dato{ctrl-pl-roi-ci} & \dato{ctrl-pl-lr} $\pm$ \dato{ctrl-pl-lr-ci} & \dato{ctrl-pl-ruinas} \\
-    Estrategia básica                          & \dato{ctrl-ba-roi}\,\% $\pm$ \dato{ctrl-ba-roi-ci} & \dato{ctrl-ba-lr} $\pm$ \dato{ctrl-ba-lr-ci} & \dato{ctrl-ba-ruinas} \\
+    \textcolor{plcolor}{\textbf{Planificador}} & \textbf{\dato{ctrl-pl-roi}\,\%} $\pm$ \dato{ctrl-pl-roi-ci} & \dato{ctrl-pl-lr} $\pm$ \dato{ctrl-pl-lr-ci} & \textbf{\dato{ctrl-pl-ruinas}} \\
+    Estrategia básica                          & \textbf{\dato{ctrl-ba-roi}\,\%} $\pm$ \dato{ctrl-ba-roi-ci} & \dato{ctrl-ba-lr} $\pm$ \dato{ctrl-ba-lr-ci} & \textbf{\dato{ctrl-ba-ruinas}} \\
     \bottomrule
-  \end{tabular}
+  \end{tabular}\par\vspace{2pt}
+  {\footnotesize En negrita, el mejor valor de cada columna. En retorno, más cerca de 0 es mejor.}
   \end{center}
-  \vspace{6pt}
   \begin{itemize}\small
     \item El planificador da \textbf{exactamente} los mismos resultados que la estrategia básica: la implementación es correcta.
-    \item Monte Carlo pierde más por ficha y se arruina casi el doble de veces.
-    \item En log-reward quedan empatados: con una apuesta mínima del 10\,\% del capital inicial, la ruina pesa más que la ventaja por mano.
+    \item Monte Carlo pierde más por ficha y se arruina casi el doble de veces. La causa: apuesta más del mínimo en el \textbf{\dato{ctrl-mc-apuesta-mayor}\,\%} de las manos; el planificador y la estrategia básica, nunca.
+    \item En log-reward empatan porque los tres se arruinan rápido: la diferencia por mano no alcanza a notarse.
   \end{itemize}
 \end{frame}
 
-\begin{frame}{Mesas separadas: resultados por variante}
+\begin{frame}{El planificador pierde menos en todas las variantes}
   \centering
   \begin{tikzpicture}
     \begin{axis}[
-      name=roi, variantes, ybar, bar width=6pt, width=0.52\textwidth, height=0.6\textheight,
+      name=roi, variantes, ybar, bar width=9pt, width=0.52\textwidth, height=0.6\textheight,
       title={Pérdida por cada ficha apostada},
-      ylabel={Retorno (\%)},
+      ylabel={Retorno (\%), más cerca de 0 es mejor},
       ymin=-10, ymax=0, grid=major, grid style={gristexto!15},
-      legend style={at={(1.1,-0.32)}, anchor=north}, legend columns=3,
+      legend style={at={(1.1,-0.32)}, anchor=north}, legend columns=2,
       error bars/y dir=both, error bars/y explicit,
     ]
       \addplot[fill=mccolor, draw=none] table[x=variante,y=mc,y error=mcci] {datos/retorno.dat}; \addlegendentry{Monte Carlo}
       \addplot[fill=plcolor, draw=none] table[x=variante,y=pl,y error=plci] {datos/retorno.dat}; \addlegendentry{Planificador}
-      \addplot[fill=bacolor, draw=none] table[x=variante,y=ba,y error=baci] {datos/retorno.dat}; \addlegendentry{Estrategia básica}
     \end{axis}
     \begin{axis}[
       at={(roi.east)}, anchor=west, xshift=1.6cm,
-      variantes, ybar, bar width=6pt, width=0.52\textwidth, height=0.6\textheight,
+      variantes, ybar, bar width=9pt, width=0.52\textwidth, height=0.6\textheight,
       title={Crecimiento del capital (log-reward)},
-      ylabel={Por mano ($\times10^{-3}$)},
+      ylabel={Por mano ($\times10^{-3}$), más cerca de 0 es mejor},
       ymin=-40, ymax=0, grid=major, grid style={gristexto!15},
       error bars/y dir=both, error bars/y explicit,
     ]
       \addplot[fill=mccolor, draw=none] table[x=variante,y=mc,y error=mcci] {datos/logreward.dat};
       \addplot[fill=plcolor, draw=none] table[x=variante,y=pl,y error=plci] {datos/logreward.dat};
-      \addplot[fill=bacolor, draw=none] table[x=variante,y=ba,y error=baci] {datos/logreward.dat};
+      \draw[plcolor, line width=0.8pt, rounded corners=2pt] ([xshift=0pt]axis cs:PU3,-20) rectangle ([xshift=11pt]axis cs:PU3,-0.6);
+      \draw[plcolor, line width=0.8pt, rounded corners=2pt] ([xshift=0pt]axis cs:ALL,-20) rectangle ([xshift=11pt]axis cs:ALL,-0.6);
+      \node[font=\tiny\bfseries, text=plcolor] (sh) at ($([xshift=5.5pt]axis cs:PU3,-36)!0.5!([xshift=5.5pt]axis cs:ALL,-36)$) {compra Shield};
+      \draw[plcolor, line width=0.6pt, ->] (sh.north) -- ([xshift=5.5pt]axis cs:PU3,-20.5);
+      \draw[plcolor, line width=0.6pt, ->] (sh.north) -- ([xshift=5.5pt]axis cs:ALL,-20.5);
     \end{axis}
   \end{tikzpicture}\par
-  \footnotesize En ambos gráficos, \textbf{más cerca de 0 es mejor}; las líneas negras son el IC del 95\,\%. Por ficha apostada, \MC{} pierde entre \dato{sep-pu3-mc-roi} y \dato{sep-pu2-mc-roi}\,\% y el \PL{} entre \dato{sep-pu2-pl-roi} y \dato{sep-pu3-pl-roi}\,\%. Con Shield, el planificador reduce su pérdida logarítmica a la mitad.
+  \footnotesize Por cada ficha apostada, el \PL{} pierde en promedio \textbf{\dato{sep-pl-roi-prom}\,\%} y \MC{}, \textbf{\dato{sep-mc-roi-prom}\,\%}. Las líneas negras son el IC del 95\,\%. Con Shield, el planificador reduce su pérdida logarítmica a la mitad.
 \end{frame}
 
-\begin{frame}{Duelo en la misma mesa}
+\begin{frame}{El planificador gana 2 de cada 3 duelos}
   \begin{columns}[c]
     \column{0.6\textwidth}
       \begin{tikzpicture}
         \begin{axis}[
           variantes, ybar stacked, bar width=18pt, width=\linewidth, height=0.68\textheight,
           title={¿Quién sobrevive más en cada duelo?},
-          ylabel={Duelos ganados (\% de 30 réplicas)},
+          ylabel={Duelos ganados (\% de \dato{replicas} réplicas)},
           ymin=0, ymax=100, grid=major, grid style={gristexto!15},
           legend style={at={(0.5,-0.3)}, anchor=north}, legend columns=3,
           nodes near coords, every node near coord/.append style={font=\tiny, text=white},
@@ -519,64 +523,75 @@
     \column{0.36\textwidth}
       \small
       \begin{itemize}
-        \item Un duelo termina cuando un agente se arruina.
-        \item El \PL{} gana entre el \dato{duelo-pu1-pl} y el \dato{duelo-pu2-pl}\,\% de los duelos.
-        \item \MC{} gana entre el \dato{duelo-pu2-mc} y el \dato{duelo-all-mc}\,\%; su mejor resultado es con todos los power-ups.
-        \item Un duelo dura en promedio entre \dato{duelo-base-rondas} y \dato{duelo-pu3-rondas} rondas.
+        \item Un duelo termina cuando un agente se arruina; dura en promedio entre \dato{duelo-base-rondas} y \dato{duelo-pu3-rondas} rondas.
+        \item El \PL{} gana entre el \dato{duelo-pu1-pl} y el \dato{duelo-pu2-pl}\,\% de los duelos, \textbf{en todas las variantes}.
+        \item Con \dato{replicas} réplicas, cada duelo vale \dato{duelo-uno}\,\%: las diferencias entre variantes son de pocos duelos y no alcanzan para ordenarlas.
       \end{itemize}
   \end{columns}
 \end{frame}
 
-\begin{frame}{Comportamiento: apuestas y compras}
-  \centering
-  \begin{tikzpicture}
-    \begin{axis}[
-      name=ap, variantes, ybar, bar width=8pt, width=0.5\textwidth, height=0.58\textheight,
-      title={Manos con apuesta mayor al mínimo},
-      ylabel={\% de las manos},
-      ymin=0, ymax=16, grid=major, grid style={gristexto!15},
-      legend style={at={(1.1,-0.32)}, anchor=north}, legend columns=2,
-    ]
-      \addplot[fill=mccolor, draw=none] table[x=variante,y=mcap] {datos/comportamiento.dat}; \addlegendentry{Monte Carlo}
-      \addplot[fill=plcolor, draw=none] table[x=variante,y=plap] {datos/comportamiento.dat}; \addlegendentry{Planificador}
-    \end{axis}
-    \begin{axis}[
-      at={(ap.east)}, anchor=west, xshift=1.6cm,
-      variantes, ybar, bar width=8pt, width=0.5\textwidth, height=0.58\textheight,
-      title={Manos en que compra un power-up},
-      ylabel={\% de las manos},
-      ymin=0, ymax=2.5, grid=major, grid style={gristexto!15},
-    ]
-      \addplot[fill=mccolor, draw=none] table[x=variante,y=mccomp] {datos/comportamiento.dat};
-      \addplot[fill=plcolor, draw=none] table[x=variante,y=plcomp] {datos/comportamiento.dat};
-    \end{axis}
-  \end{tikzpicture}\par
-  \footnotesize \MC{} apuesta más del mínimo en el \dato{sep-all-mc-apuesta-mayor}\,\% de las manos y el \PL{} casi nunca. El planificador solo compra Shield (\dato{sep-all-pl-compra}\,\%): X-Ray y Swap no compensan su costo. Monte Carlo compra en el \dato{sep-all-mc-compra}\,\% de las manos, sobre todo Shield cuando tiene poco capital.
+\begin{frame}{Por qué pierde Monte Carlo: apuesta de más}
+  \begin{columns}[c]
+    \column{0.52\textwidth}
+      \begin{tikzpicture}
+        \begin{axis}[
+          variantes, ybar, bar width=9pt, width=\linewidth, height=0.62\textheight,
+          title={Manos con apuesta mayor al mínimo},
+          ylabel={\% de las manos},
+          ymin=0, ymax=16, grid=major, grid style={gristexto!15},
+          legend style={at={(0.5,-0.32)}, anchor=north}, legend columns=2,
+        ]
+          \addplot[fill=mccolor, draw=none] table[x=variante,y=mcap] {datos/comportamiento.dat}; \addlegendentry{Monte Carlo}
+          \addplot[fill=plcolor, draw=none] table[x=variante,y=plap] {datos/comportamiento.dat}; \addlegendentry{Planificador}
+        \end{axis}
+      \end{tikzpicture}
+    \column{0.44\textwidth}
+      \centering\small\textbf{Manos en que compra un power-up}\par\vspace{4pt}
+      \footnotesize
+      \begin{tabular}{@{}lrr@{}}
+        \toprule
+        Variante & \textcolor{mccolor}{\textbf{Monte Carlo}} & \textcolor{plcolor}{\textbf{Planificador}} \\
+        \midrule
+        X-Ray  & \dato{sep-pu1-mc-compra}\,\% & \dato{sep-pu1-pl-compra}\,\% \\
+        Swap   & \dato{sep-pu2-mc-compra}\,\% & \dato{sep-pu2-pl-compra}\,\% \\
+        Shield & \dato{sep-pu3-mc-compra}\,\% & \dato{sep-pu3-pl-compra}\,\% \\
+        Todos  & \dato{sep-all-mc-compra}\,\% (\dato{sep-all-mc-compra-que}) & \dato{sep-all-pl-compra}\,\% (\dato{sep-all-pl-compra-que}) \\
+        \bottomrule
+      \end{tabular}\par\vspace{8pt}
+      \raggedright
+      \begin{itemize}
+        \item \MC{} apuesta de más en hasta el \dato{sep-pu3-mc-apuesta-mayor}\,\% de las manos. Por eso se arruina \dato{sep-mc-ruinas-min}--\dato{sep-mc-ruinas-max} veces cada 10.000 rondas, frente a \dato{sep-pl-ruinas-min}--\dato{sep-pl-ruinas-max} del \PL{}, y pierde los duelos.
+        \item El \PL{} solo compra Shield: X-Ray y Swap no compensan su costo.
+      \end{itemize}
+  \end{columns}
 \end{frame}
 
 % =============================================================== 8. Conclusiones
 \section{Conclusiones}
 
 \begin{frame}{Hallazgos}
+  \textbf{¿Aprender jugando o calcular probabilidades?} \alert{\textbf{Calcular}}, cuando se conoce el modelo del juego.\par\vspace{8pt}
   \begin{enumerate}
-    \item \textbf{Calcular le gana a aprender} cuando el modelo del juego se conoce: el \PL{} pierde menos por ficha en todas las variantes y gana la mayoría de los duelos.
-    \item \textbf{Con una apuesta mínima alta, sobrevivir importa más} que la ventaja por mano. Shield es el único power-up que compensa su costo.
-    \item \MC{} \textbf{descubre por sí solo} que Shield conviene con poco capital, pero juega peor las manos: 77–82\,\% de acuerdo con la estrategia básica.
+    \item El \PL{} pierde menos por ficha en todas las variantes y gana la mayoría de los duelos.
+    \item \textbf{Con una apuesta mínima alta, sobrevivir importa más} que la ventaja por mano: \MC{} pierde por apostar de más, no solo por jugar peor.
+    \item \textbf{Shield es el único power-up que compensa su costo}: es el único que compra el planificador.
+    \item \MC{} \textbf{descubre por sí solo} que Shield conviene con poco capital, pero juega peor las manos: \dato{train-acuerdo-min}--\dato{train-acuerdo-max}\,\% de acuerdo con la estrategia básica.
   \end{enumerate}
 \end{frame}
 
-\begin{frame}{Limitaciones}
+\begin{frame}{Limitaciones y trabajo futuro}
   \begin{itemize}
     \item Con $\gamma = 1$, todas las decisiones de la mano reciben la misma recompensa: una mala jugada castiga también a la apuesta.
     \item Más power-ups significan más estados y menos visitas por estado con las mismas 300.000 manos.
     \item Las ventajas de X-Ray y Swap del planificador son constantes aproximadas, no salen del árbol.
     \item La ventaja de la casa sigue ahí: ningún agente termina ganando fichas.
     \item Pregunta abierta: por qué con X-Ray Monte Carlo tiene mejor log-reward pese a perder más por ficha.
-  \end{itemize}
+  \end{itemize}\par\vspace{6pt}
+  \textbf{Trabajo futuro}: entrenar Monte Carlo con más manos, separar la decisión de apostar de la de jugar ($\gamma < 1$ o dos políticas) y calcular las ventajas de X-Ray y Swap dentro del árbol.
 \end{frame}
 
-% =============================================================== 9. Interfaz
-\section{Interfaz}
+% =============================================================== 9. Demostración
+\section{Demostración: la interfaz}
 
 \begin{frame}{Interfaz}
   \begin{columns}[T]
@@ -600,7 +615,8 @@
 \begin{frame}{Machine Learning vs Planner en la misma mesa}
   \centering
   \IfFileExists{img/captura_duelo.png}{%
-    \includegraphics[height=0.8\textheight,keepaspectratio]{img/captura_duelo.png}%
+    \includegraphics[height=0.7\textheight,keepaspectratio]{img/captura_duelo.png}\par\vspace{4pt}
+    \footnotesize Una partida de 100 manos: aquí gana Monte Carlo, que apostó el 10\,\% en 70 manos. En una sola partida pesa la suerte; en las \dato{replicas} réplicas, esa misma conducta lo lleva a la ruina más seguido.%
   }{%
     \begin{tikzpicture}
       \draw[gristexto, dashed, line width=1pt, rounded corners=6pt] (0,0) rectangle (11.2,6.3);

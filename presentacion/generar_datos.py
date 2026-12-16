@@ -22,6 +22,7 @@ OUT = Path(__file__).resolve().parent / "datos"
 
 VARIANTS = ("base", "pu1", "pu2", "pu3", "all")
 AGENTS = {"mc": "mc", "pl": "planner", "ba": "basic"}
+POWERUPS = {"pu1": "X-Ray", "pu2": "Swap", "pu3": "Shield"}
 
 
 def fmt(x: float, nd: int = 1) -> str:
@@ -47,6 +48,9 @@ def main() -> None:
         buy = m.get("buy_distribution_pct", {})
         datos[f"{prefix}-apuesta-mayor"] = fmt(100 - bet.get("bet_min", 100.0), 1)
         datos[f"{prefix}-compra"] = fmt(100 - buy.get("none", 100.0), 1)
+        # Power-up que más compra (o una raya si no compra nada)
+        compras = {k: p for k, p in buy.items() if k != "none" and p >= 0.05}
+        datos[f"{prefix}-compra-que"] = POWERUPS[max(compras, key=compras.get)] if compras else "—"
 
     # Control con zapato infinito
     for k, name in AGENTS.items():
@@ -56,6 +60,18 @@ def main() -> None:
     for v in VARIANTS:
         for k, name in AGENTS.items():
             metricas(f"sep-{v}-{k}", summary["separate"][v][name])
+
+    # Promedios entre variantes y rangos de ruinas
+    for k, name in AGENTS.items():
+        sep = [summary["separate"][v][name] for v in VARIANTS]
+        datos[f"sep-{k}-roi-prom"] = fmt(100 * sum(m["roi_mean"] for m in sep) / len(sep), 1)
+        datos[f"sep-{k}-ruinas-min"] = fmt(min(m["ruins_mean"] for m in sep), 0)
+        datos[f"sep-{k}-ruinas-max"] = fmt(max(m["ruins_mean"] for m in sep), 0)
+
+    # Peso de un duelo: cada réplica es un duelo
+    config = json.loads((ART / "evaluation_results.json").read_text(encoding="utf-8"))["config"]
+    datos["replicas"] = fmt(config["replicas"], 0)
+    datos["duelo-uno"] = fmt(100 / config["replicas"], 1)
 
     # Mesa compartida
     for v in VARIANTS:
@@ -90,6 +106,13 @@ def main() -> None:
             f.write("k mc pl\n")
             for a, b in zip(c, pc):
                 f.write(f"{a['hands'] / 1000:g} {1000 * a['mean_log_reward']:.3f} {1000 * b['mean_log_reward']:.3f}\n")
+
+    acuerdos = [
+        100 * json.loads((MODELS / v / f"training_log_{v}.json").read_text(encoding="utf-8"))["basic_agreement"]
+        for v in VARIANTS
+    ]
+    datos["train-acuerdo-min"] = fmt(min(acuerdos), 0)
+    datos["train-acuerdo-max"] = fmt(max(acuerdos), 0)
 
     # Curvas de acuerdo de Monte Carlo
     curves = {

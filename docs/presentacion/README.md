@@ -57,15 +57,15 @@ Si `img/captura_duelo.png` existe, la diapositiva 22 la muestra; si no, muestra 
 | | 11 | Métricas de ambos agentes | Monte Carlo: estados, acuerdo inicial y final, manos/s y tiempo. Planificador: manos/s y ms por decisión |
 | | 12 | Convergencia | Acuerdo con la estrategia básica por variante frente al 100 % del planificador |
 | | 13 | Recompensa durante el entrenamiento | Log-reward por ventana de 5.000 manos, Monte Carlo frente al planificador, en Base y Todos |
-| Diseño experimental | 14 | Qué comparamos | Diagrama de las tres pruebas (control, mesas separadas y duelo) y la configuración común |
-| Resultados | 15 | Control | Tabla: el planificador iguala a la estrategia básica; Monte Carlo pierde más y se arruina el doble |
-| | 16 | Mesas separadas | Barras de pérdida por ficha y de log-reward por variante, con IC del 95 % |
-| | 17 | Duelo | Barras apiladas de duelos ganados por variante |
-| | 18 | Comportamiento | Manos con apuesta mayor al mínimo y manos con compra, por variante |
-| Conclusiones | 19 | Hallazgos | Tres conclusiones |
-| | 20 | Limitaciones | γ = 1, más estados con las mismas manos, constantes aproximadas, ventaja de la casa y la pregunta abierta de X-Ray |
-| Interfaz | 21 | Interfaz | Modos, opciones y dos capturas de los menús |
-| | 22 | Captura: Machine Learning vs Planner | **Espacio reservado** para la captura de los dos agentes en la misma mesa |
+| Diseño experimental | 14 | Qué comparamos | Diagrama de las tres pruebas (control, mesas separadas y duelo), la pregunta que responde cada una y la configuración común |
+| Resultados | 15 | El planificador juega perfecto; Monte Carlo no | Tabla del control con el mejor valor en negrita: el planificador iguala a la estrategia básica; Monte Carlo se arruina el doble porque apuesta más del mínimo |
+| | 16 | El planificador pierde menos en todas las variantes | Barras de pérdida por ficha y de log-reward de los dos agentes (sin la estrategia básica), con IC del 95 %, el promedio de cada uno y las barras con Shield destacadas |
+| | 17 | El planificador gana 2 de cada 3 duelos | Barras apiladas de duelos ganados por variante; cada duelo vale 3,3 %, así que las variantes no se ordenan entre sí |
+| | 18 | Por qué pierde Monte Carlo: apuesta de más | Barras de manos con apuesta mayor al mínimo, tabla de compras por variante y la relación entre apostar de más y arruinarse |
+| Conclusiones | 19 | Hallazgos | Respuesta a la pregunta de la diapositiva 1 y cuatro conclusiones |
+| | 20 | Limitaciones y trabajo futuro | γ = 1, más estados con las mismas manos, constantes aproximadas, ventaja de la casa, la pregunta abierta de X-Ray y trabajo futuro |
+| Demostración: la interfaz | 21 | Interfaz | Modos, opciones y dos capturas de los menús |
+| | 22 | Machine Learning vs Planner en la misma mesa | Pantalla de resultados finales de un duelo de 100 manos, con la aclaración de que una sola partida depende de la suerte |
 
 ## Consistencia de los datos
 
@@ -82,7 +82,3 @@ Correcciones:
 ## Interfaz
 
 La interfaz ya no muestra "dealer": dice "crupier" en la pantalla de elección, el subtítulo de la pantalla de modo, la etiqueta de las mesas y la placa bajo la foto del crupier. El texto estaba dentro de las imágenes (`assets/screens/dealer_bg.png`, `assets/screens/mode_bg.png`, `assets/table/table_1p.png`, `assets/table/table_2p.png`, `assets/ui/plate_dealer.png` y `plate_dealer_active.png`), que se editaron con las fuentes del proyecto. El resto de la interfaz sigue en inglés.
-
-## Trabajo pendiente
-
-- **Captura de la GUI** (diapositiva 22): Monte Carlo y el planificador en la misma mesa, guardada en `presentacion/img/captura_duelo.png`.
